@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 
@@ -40,5 +41,6 @@ export async function POST(request: Request) {
     });
   }
 
+  revalidatePath("/"); // the home page is cached: show this change on the next visit
   return Response.json({ settings: await getSettings() });
 }

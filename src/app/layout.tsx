@@ -1,30 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Borel, Caveat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { fontVariables } from "./fonts";
 import { ThemeProvider } from "@/components/theme";
 import { Pulse } from "@/components/Pulse";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const borel = Borel({
-  variable: "--font-borel",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-/* the cover letter's handwriting — Borel is for flourishes, Caveat for reading */
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-});
+import { RevealProvider } from "@/components/motion/RevealProvider";
 
 export const metadata: Metadata = {
   title: "Shiv Rajput — Full-stack Engineer",
@@ -37,6 +16,19 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  // the page is studio grey unless the visitor picks the light theme themselves
+  themeColor: "#2a2a2d",
+};
+
+/**
+ * Runs before first paint. Scroll reveals only hide content once this has
+ * marked the document as scripted, so the page is fully readable without
+ * JavaScript. If the app bundle then fails to arrive, the mark is withdrawn
+ * after four seconds and everything shows.
+ */
+const REVEAL_GUARD = `(function(){var d=document.documentElement;d.setAttribute("data-js","");setTimeout(function(){if(!window.__reveal)d.removeAttribute("data-js")},4000)})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -46,10 +38,17 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${borel.variable} ${caveat.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${fontVariables} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_GUARD }} />
+      </head>
+      <body className="min-h-full">
+        {/* the lit grey backdrop, fixed behind every page */}
+        <div className="studio-light" aria-hidden="true" />
         <ThemeProvider>{children}</ThemeProvider>
+        <RevealProvider />
         <Pulse />
       </body>
     </html>

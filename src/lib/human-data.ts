@@ -1,16 +1,16 @@
 /**
- * Content for the human side of ShivOS. Deliberately a plain file, not the
- * database — this is Shiv's story in Shiv's voice; edit it like a diary.
+ * The personal writing behind the "Beyond code" section. Deliberately a plain
+ * file, not the database — this is Shiv's story in Shiv's voice; edit it like
+ * a diary.
  */
 
 export const story = {
-  kicker: "the other partition",
-  heroLines: ["hello,", "human."],
-  sub: "you found the side without KPIs. welcome.",
+  kicker: "beyond code",
+  sub: "this is the part without KPIs. welcome.",
   paragraphs: [
-    "I'm Shiv. On the other side of that toggle I talk about row locks and compute bills — over here I'm just a guy from the Dehradun hills who moved to Jaipur for college and accidentally made building things his whole personality.",
+    "I'm Shiv. Further up this page I talk about SQL and SLA clocks. Down here I'm just a guy from the Dehradun hills who moved to Jaipur for college and accidentally made building things his whole personality.",
     "I like systems, but I love the people they're for. I like quiet mornings, loud keyboards, chai over coffee some days and the exact opposite the next, and the specific joy of a friend saying 'wait, YOU made this?'",
-    "This side of the site is slower on purpose. Drag the polaroids. Read the timeline. Poke the skill tree. Nothing here converts, tracks, or optimises. It just is.",
+    "This part of the page is slower on purpose. Read the timeline. Look at the photos. Nothing here converts or optimises. It just is.",
   ],
 };
 
@@ -88,13 +88,10 @@ export const lifeline: LifeEvent[] = [
 export type HobbyNode = {
   id: string;
   label: string;
-  level: number;
   note: string;
-  x: number; // 0–100 within the tree canvas
-  y: number;
 };
 
-/* the RPG skill tree — levels are vibes, not metrics */
+/* interests — curiosity first, everything else grows out of it */
 export const hobbyTree: {
   center: HobbyNode;
   nodes: HobbyNode[];
@@ -102,59 +99,38 @@ export const hobbyTree: {
   center: {
     id: "curiosity",
     label: "curiosity",
-    level: 99,
-    note: "the root stat. everything else branches from here.",
-    x: 50,
-    y: 50,
+    note: "the root of it. everything else branches from here.",
   },
   nodes: [
     {
       id: "side-projects",
       label: "side projects",
-      level: 42,
       note: "five shipped. the graveyard of unfinished ones is classified.",
-      x: 18,
-      y: 22,
     },
     {
       id: "chai",
       label: "chai brewing",
-      level: 31,
-      note: "the compute bill is not the only thing I optimise.",
-      x: 80,
-      y: 18,
+      note: "still perfecting the timing. chai > coffee (most days).",
     },
     {
       id: "lofi",
       label: "lo-fi curation",
-      level: 27,
-      note: "the vibe button in the menu bar is a self-portrait.",
-      x: 86,
-      y: 58,
+      note: "hoarding playlists. the playlist game is elite.",
     },
     {
       id: "framework-tourism",
       label: "framework tourism",
-      level: 35,
       note: "visits every new framework. sends postcards. rarely settles.",
-      x: 14,
-      y: 62,
     },
     {
       id: "ui-polish",
       label: "pixel nudging",
-      level: 38,
       note: "will move a div 2px and call it a day well spent.",
-      x: 33,
-      y: 86,
     },
     {
       id: "night-owl",
       label: "night owl ops",
-      level: 44,
       note: "peak commit hours: legally questionable.",
-      x: 68,
-      y: 88,
     },
   ],
 };
@@ -173,3 +149,22 @@ export const education = [
     aside: "where the curiosity stat got its first points.",
   },
 ];
+
+export type ShelfItem = { title: string; note?: string };
+
+/**
+ * The shelf: what I'm reading, watching, training for and photographing.
+ * Each group appears on the page only once it has something in it, so fill
+ * these in when there is something true to say. Empty means hidden.
+ */
+export const shelf: {
+  reading: ShelfItem[];
+  watching: ShelfItem[];
+  training: ShelfItem[];
+  photographing: ShelfItem[];
+} = {
+  reading: [],
+  watching: [],
+  training: [],
+  photographing: [],
+};

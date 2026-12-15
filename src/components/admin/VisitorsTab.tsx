@@ -140,7 +140,7 @@ function isIntent(e: VisitEvent) {
   );
 }
 
-/** `app_open {app: "work"}` → "opened work" */
+/** `section_view {section: "work"}` → "scrolled to work" */
 function describe(e: VisitEvent, first: boolean) {
   const d = e.data ?? {};
   switch (e.name) {
@@ -148,6 +148,13 @@ function describe(e: VisitEvent, first: boolean) {
       return first
         ? `arrived on ${str(d.path) || "/"}`
         : `came back / reloaded ${str(d.path) || "/"}`;
+    case "section_view":
+      return `scrolled to ${str(d.section)}`;
+    case "nav_click":
+      return `jumped to ${str(d.to)}${d.from ? ` (from ${str(d.from)})` : ""}`;
+    case "post_open":
+      return `opened post · ${str(d.slug)}`;
+    /* events from the earlier desktop-style site, kept so old visits still read */
     case "app_open":
       return `opened ${str(d.app)}${d.surface === "shortcut" ? " (via ⌘K or terminal)" : ""}`;
     case "project_open":
@@ -423,8 +430,11 @@ export function VisitorsTab() {
       avg: all.length ? all.reduce((sum, v) => sum + seconds(v), 0) / all.length : 0,
       resume: all.filter((v) => has(v, (e) => e.name === "resume_click")).length,
       email: all.filter((v) => has(v, (e) => e.name === "copy_email" || isEmailClick(e))).length,
+      /* sections of the page a visit reached (visits to the earlier site: apps opened) */
       apps: tally(all, (v) =>
-        v.events.filter((e) => e.name === "app_open").map((e) => str(e.data?.app))
+        v.events
+          .filter((e) => e.name === "section_view" || e.name === "app_open")
+          .map((e) => str(e.name === "section_view" ? e.data?.section : e.data?.app))
       ),
       sources: tally(all, (v) => [via(v)]),
       places: tally(all, (v) => [place(v)]),
@@ -530,7 +540,7 @@ export function VisitorsTab() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <MetricTable title="Apps they opened" rows={report.apps} />
+        <MetricTable title="Sections they reached" rows={report.apps} />
         <MetricTable title="Came from" rows={report.sources} />
         <MetricTable title="Where they are" rows={report.places} />
         <MetricTable title="Devices" rows={report.devices} />

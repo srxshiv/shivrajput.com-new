@@ -7,12 +7,12 @@ export type GithubAccount = {
 };
 
 export type SiteSettings = {
-  /** dock app id → visible? (missing = visible) */
+  /** page block id → visible? (missing = visible). Key names predate the redesign and are kept so stored settings keep working. */
   dock: Record<string, boolean>;
   github: { accounts: GithubAccount[] };
-  /** the status chip in the profile rail */
+  /** the status line in the hero */
   status: string;
-  /** the "current obsession" card on the human side's story app */
+  /** "currently fascinated by", in Beyond code; hidden while the title is empty */
   obsession: { title: string; note: string };
 };
 
@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     notes: true,
     blog: true,
     videos: true,
-    /* the life partition */
+    /* Beyond code */
     story: true,
     memories: true,
     lifeline: true,
@@ -49,7 +49,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   status: "Currently building at MedikZo",
   obsession: {
-    title: "perfecting this website",
-    note: "rotates monthly. currently: making an OS out of a portfolio.",
+    title: "",
+    note: "",
   },
 };

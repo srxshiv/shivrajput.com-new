@@ -1,0 +1,15 @@
+export const overlays = {
+  close: "Close",
+  esc: "esc",
+  previous: "Previous",
+  next: "Next",
+  previousProject: "Previous project",
+  nextProject: "Next project",
+  caseStudyLabel: (title: string) => `Case study: ${title}`,
+  articleLabel: (title: string) => `Article: ${title}`,
+  rows: { year: "Year", stack: "Stack", live: "Live", source: "Source" },
+  visit: "Visit",
+  code: "Code",
+  readTime: (n: number) => `${n} min read`,
+  notFound: "That page has moved on.",
+} as const;

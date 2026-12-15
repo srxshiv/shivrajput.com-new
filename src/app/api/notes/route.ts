@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +81,7 @@ export async function POST(request: Request) {
       },
     });
 
+    revalidatePath("/"); // the home page is cached: show this change on the next visit
     return Response.json({ note }, { status: 201 });
   } catch {
     return Response.json({ error: "Could not save that note." }, { status: 500 });

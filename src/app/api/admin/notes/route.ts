@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -35,6 +36,7 @@ export async function PATCH(request: Request) {
     where: { id: payload.id },
     data: { hidden: payload.hidden === true },
   });
+  revalidatePath("/"); // the home page is cached: show this change on the next visit
   return Response.json({ note });
 }
 
@@ -46,5 +48,6 @@ export async function DELETE(request: Request) {
   if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
 
   await db.visitorNote.delete({ where: { id } });
+  revalidatePath("/"); // the home page is cached: show this change on the next visit
   return Response.json({ ok: true });
 }

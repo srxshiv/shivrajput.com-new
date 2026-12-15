@@ -1,22 +1,22 @@
 export const site = {
   name: "Shiv Rajput",
   role: "Full-stack Engineer",
-  tagline: "Computer science enthusiast — doing full-stack development right now.",
   email: "srxshiv@gmail.com",
   location: "Dehradun, India",
-  /* where the work happens from — shown in contact, skills.json, terminal */
+  /* where the work happens from — shown in the hero and contact */
   workMode: "Remote",
   timezone: "IST (UTC+5:30)",
-  headline: "I build production systems end to end.",
+  /* the hero line: his own words, from the first paragraph of the letter below */
+  headline: "I don't pick problems by stack.",
   intro:
     "Full-stack engineer working across the whole surface of a product — system design, API architecture, cloud infrastructure, and interfaces that feel considered. Currently engineering healthcare software at MedikZo, remotely from Dehradun.",
   /* the fullstack resume (22 Oct 2026, founding-engineer edition), served from /public */
   resume: "/Shiv-Rajput-Resume.pdf",
 };
 
-/* the cover letter — one message: I learn what the work needs, take
+/* the letter in About — one message: I learn what the work needs, take
    ownership, and deliver. Detail lives in Dobby's knowledge base (/admin).
-   `**x**` is written in heavier ink. */
+   `**x**` is set in heavier weight. */
 export const letter = {
   greeting: "Hi there,",
   paragraphs: [
@@ -70,11 +70,9 @@ export const craft = [
   },
 ];
 
-export type ProjectLevel = "advanced" | "intermediate" | "beginner";
-
-export type Project = {
-  index: string;
-  level: ProjectLevel;
+/* Projects live in the database (edit them in /admin). This list is only the
+   fallback the page uses when that table is empty or unreachable. */
+export type StaticProject = {
   title: string;
   year: string;
   summary: string;
@@ -85,11 +83,9 @@ export type Project = {
   github?: string;
 };
 
-export const projects: Project[] = [
+export const projects: StaticProject[] = [
   {
-    index: "01",
     title: "DevsOwl",
-    level: "advanced",
     year: "2026",
     summary: "Developer footprint aggregator",
     detail:
@@ -101,9 +97,7 @@ export const projects: Project[] = [
     github: "https://github.com/SSharma1103/devora",
   },
   {
-    index: "02",
     title: "Heyllo.ai",
-    level: "intermediate",
     year: "2025",
     summary: "Real-time AI voice interviews",
     detail:
@@ -115,9 +109,7 @@ export const projects: Project[] = [
     github: "https://github.com/srxshiv/heyllo.ai",
   },
   {
-    index: "03",
     title: "Wispr Flow",
-    level: "intermediate",
     year: "2025",
     summary: "Native voice-to-text for desktop",
     detail:
@@ -128,9 +120,7 @@ export const projects: Project[] = [
     github: "https://github.com/srxshiv/wispr_flow_tauri.git",
   },
   {
-    index: "04",
     title: "Uniwizz",
-    level: "intermediate",
     year: "2024",
     summary: "Campus marketplace",
     detail:
@@ -142,9 +132,7 @@ export const projects: Project[] = [
     github: "https://github.com/srxshiv/UniWizz-frontend",
   },
   {
-    index: "05",
     title: "Broke No More",
-    level: "beginner",
     year: "2024",
     summary: "Personal finance visualizer",
     detail:
@@ -236,7 +224,7 @@ export const experience = {
       stack: ["PostgreSQL", "Node.js", "Jest", "Supertest"],
     },
   ],
-  /* the draggable receipt — my own counts, itemised */
+  /* the receipt — my own counts, itemised */
   receipt: [
     ["Engineers through launch", "2"],
     ["Requests via my console", "2,400+"],
@@ -253,23 +241,3 @@ export const experience = {
   ],
   receiptTotal: ["users now served", "4,000+"],
 };
-
-export const stack = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Rust", "SQL", "Python", "C/C++"] },
-  { group: "Frameworks", items: ["Next.js", "React", "NestJS", "Node.js", "Tauri", "TailwindCSS"] },
-  { group: "Cloud", items: ["AWS", "ECS Fargate", "Lambda", "SQS", "Docker", "CI/CD", "Vercel"] },
-  { group: "Data", items: ["PostgreSQL", "Prisma", "TypeORM", "GraphQL", "MongoDB", "Firebase"] },
-];
-
-export const marquee = [
-  "TypeScript",
-  "Next.js",
-  "NestJS",
-  "PostgreSQL",
-  "AWS",
-  "Rust",
-  "GraphQL",
-  "Docker",
-  "React",
-  "Tauri",
-];

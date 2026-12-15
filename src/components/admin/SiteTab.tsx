@@ -7,32 +7,31 @@ import {
   type SiteSettings,
 } from "@/lib/settings-shared";
 
-/* dock apps, split by which side of the OS they live on. `notes` shows on
-   both sides, so it rides along with the work group. */
+/* The blocks of the single-page site that can be switched off. The stored
+   keys are the old dock ids, unchanged, so existing settings keep working.
+   The hero and the contact section always render. */
 const APP_GROUPS: { side: string; note: string; apps: [string, string][] }[] = [
   {
-    side: "Work side",
-    note: "the work partition — everyone lands here.",
+    side: "Page",
+    note: "the sections every visitor scrolls through.",
     apps: [
-      ["work", "Work / case files"],
-      ["experience", "Experience"],
-      ["letter", "Cover letter"],
-      ["skills", "skills.json"],
-      ["terminal", "Terminal"],
-      ["contact", "Contact"],
-      ["notes", "Visitor notes"],
-      ["blog", "Blog"],
-      ["videos", "Videos"],
+      ["letter", "About"],
+      ["work", "Selected work"],
+      ["experience", "Experience and education"],
+      ["skills", "Capabilities"],
+      ["blog", "Writing: posts"],
+      ["videos", "Writing: videos"],
+      ["notes", "Guestbook"],
     ],
   },
   {
-    side: "Life side",
-    note: "the human partition behind the toggle.",
+    side: "Beyond code",
+    note: "the personal insert. All four off removes the section.",
     apps: [
-      ["story", "Story"],
+      ["story", "Story, clock and obsession"],
       ["memories", "Memories"],
-      ["lifeline", "Timeline"],
-      ["hobbies", "Skill tree"],
+      ["lifeline", "Anti-resume"],
+      ["hobbies", "Interests"],
     ],
   },
 ];
@@ -71,20 +70,17 @@ export function SiteTab() {
 
   return (
     <div className="flex flex-col gap-5">
-      {/* dock visibility */}
+      {/* section visibility */}
       <div className="rounded-2xl border border-line bg-surface p-5">
         <h3 className="text-[15px] font-medium tracking-tight text-foreground">
-          Dock apps
+          Page sections
         </h3>
         <p className="mt-1 text-[12.5px] font-light text-muted">
-          Untick to hide an app from the dock (desktop and mobile). Each side
-          keeps at least one app on — it&apos;s an OS, not a screensaver.
+          Untick to remove a block from the page; its navigation entry and
+          section number go with it. The hero and the contact section always
+          stay.
         </p>
         {APP_GROUPS.map((group) => {
-          /* the last app standing on a side can't be switched off */
-          const liveCount = group.apps.filter(
-            ([id]) => settings.dock[id] !== false
-          ).length;
           return (
             <div key={group.side} className="mt-4">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-faint">
@@ -105,7 +101,6 @@ export function SiteTab() {
                       <input
                         type="checkbox"
                         checked={on}
-                        disabled={on && liveCount <= 1}
                         onChange={(e) =>
                           setSettings((s) =>
                             s
@@ -133,8 +128,8 @@ export function SiteTab() {
           GitHub accounts
         </h3>
         <p className="mt-1 text-[12.5px] font-light text-muted">
-          Both show up in the GitHub app with their contribution graphs. Leave a
-          username empty to hide that card. The note is the handwritten aside.
+          Not shown on the public page at the moment; kept here for when a
+          GitHub block returns.
         </p>
         {settings.github.accounts.map((account, i) => (
           <div key={i} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_120px_1.4fr]">
@@ -184,10 +179,10 @@ export function SiteTab() {
       {/* status line */}
       <div className="rounded-2xl border border-line bg-surface p-5">
         <h3 className="text-[15px] font-medium tracking-tight text-foreground">
-          Status chip
+          Status line
         </h3>
         <p className="mt-1 text-[12.5px] font-light text-muted">
-          The green-dot line at the top of the profile rail.
+          The &quot;Status&quot; row in the hero. Leave it empty to hide the row.
         </p>
         <input
           value={settings.status}
@@ -198,14 +193,14 @@ export function SiteTab() {
         />
       </div>
 
-      {/* current obsession — the human side's story card */}
+      {/* "currently fascinated by", in Beyond code */}
       <div className="rounded-2xl border border-line bg-surface p-5">
         <h3 className="text-[15px] font-medium tracking-tight text-foreground">
           Current obsession
         </h3>
         <p className="mt-1 text-[12.5px] font-light text-muted">
-          The card on the human side&apos;s story app. Rotate it whenever the
-          obsession rotates.
+          &quot;Currently fascinated by&quot;, beside the story in Beyond code.
+          Rotate it whenever the obsession rotates; an empty title hides it.
         </p>
         <input
           value={settings.obsession?.title ?? ""}

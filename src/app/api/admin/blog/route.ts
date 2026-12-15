@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -74,9 +75,11 @@ export async function POST(request: Request) {
         where: { id },
         data: { ...data, slug },
       });
+      revalidatePath("/"); // the home page is cached: show this change on the next visit
       return Response.json({ post });
     }
     const post = await db.blogPost.create({ data: { ...data, slug } });
+    revalidatePath("/"); // the home page is cached: show this change on the next visit
     return Response.json({ post }, { status: 201 });
   } catch {
     return Response.json(
@@ -94,5 +97,6 @@ export async function DELETE(request: Request) {
   if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
 
   await db.blogPost.delete({ where: { id } });
+  revalidatePath("/"); // the home page is cached: show this change on the next visit
   return Response.json({ ok: true });
 }

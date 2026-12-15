@@ -1,0 +1,28 @@
+export const writing = {
+  kicker: "things i wrote when i should have been sleeping",
+  count: (n: number) => (n === 1 ? "One post so far." : `${n} posts so far.`),
+  read: "Read",
+  readTime: (n: number) => `${n} min read`,
+  videosLabel: "Videos",
+  guestbook: {
+    title: "write me something nice",
+    note: "or mean. i'll assume it's a typo.",
+    bodyLabel: "Your note",
+    bodyPlaceholder: "leave a note for shiv…",
+    authorLabel: "Your name",
+    authorPlaceholder: "your name (optional)",
+    colorLabel: "Colour",
+    colorName: (c: string) => `${c} note`,
+    submit: "Pin it",
+    sending: "Pinning…",
+    trustLead: "This works on trust.",
+    trust:
+      "Anyone can post here anonymously, so please don't write anything hateful, NSFW, or unkind. Be the reason someone smiles today.",
+    anonymous: "anonymous",
+    success: "pinned! thank you, genuinely ♡",
+    fallbackError: "Could not pin that note.",
+    networkError: "Network hiccup — try again?",
+    showAll: (n: number) => `Show all ${n}`,
+    left: (n: number) => `${n} left`,
+  },
+} as const;

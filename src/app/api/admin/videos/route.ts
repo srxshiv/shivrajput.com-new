@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
   const video = id
     ? await db.video.update({ where: { id }, data })
     : await db.video.create({ data });
+  revalidatePath("/"); // the home page is cached: show this change on the next visit
   return Response.json({ video }, { status: id ? 200 : 201 });
 }
 
@@ -59,5 +61,6 @@ export async function DELETE(request: Request) {
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
   await db.video.delete({ where: { id } });
+  revalidatePath("/"); // the home page is cached: show this change on the next visit
   return Response.json({ ok: true });
 }

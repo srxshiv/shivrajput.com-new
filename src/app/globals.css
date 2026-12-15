@@ -4,65 +4,276 @@
 /* class-based dark mode (toggled by next-themes) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─────────────────────────────────────────────
-   Tokens ported from shivrajput.com —
-   Apple-inspired zinc system, blue accent.
-   ───────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════════
+   Warm ivory, charcoal ink, and four colours used like paint:
+   cobalt first, coral second, lavender and yellow now and then.
+   Things are separated by space, scale and colour. There are almost
+   no rules or boxes on the page, on purpose.
+
+   Token NAMES (--background, --surface, --muted…) are shared with
+   /admin; a section changes its mood by re-declaring them (.tone-*).
+   ════════════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --surface: #fafafa;
-  --surface-2: #f4f4f5;
-  --foreground: #171717;
-  --muted: #666666;
-  --faint: #999999;
-  --line: #e7e7e7;
-  --panel: #fafafa;
-  --panel-hover: #f4f4f5;
-  --accent: hsl(221 100% 55%);
-  --glow: rgba(34, 102, 255, 0.14);
+  color-scheme: light;
+
+  /* the paints: the same in both themes */
+  --ivory: #f6f1e7;
+  --ink: #1c1b19;
+  --cobalt: #2545e6;
+  --coral: #f4623a;
+  --lavender: #cbbef6;
+  --yellow: #f2cb57;
+
+  --background: var(--ivory);
+  --surface: #fcf9f3;
+  --surface-2: #ece5d7;
+  --foreground: var(--ink);
+  --muted: #5c574e;
+  --faint: #716a5e;
+  --line: #ded6c6;
+  --panel: #fcf9f3;
+  --panel-hover: #f1ebde;
+  --accent: var(--cobalt);
+  --glow: rgba(37, 69, 230, 0.14);
+
+  /* the colour handwritten notes and marks are made in */
+  --pencil: var(--accent);
+  --focus: var(--accent);
+  --scrim: rgba(28, 27, 25, 0.5);
+  --mat-dark: #121110;
+  --mat-light: #ffffff;
+
+  --shadow-slip: 0 1px 1px rgba(28, 27, 25, 0.06), 0 12px 28px -14px rgba(28, 27, 25, 0.3);
+  --shadow-lift: 0 2px 4px rgba(28, 27, 25, 0.05), 0 40px 70px -34px rgba(28, 27, 25, 0.42);
+  --shadow-sheet: -24px 0 60px -30px rgba(28, 27, 25, 0.4);
+
+  /* ── layout ── */
+  --margin: clamp(1.25rem, 4.6vw, 5rem);
+  --gutter: clamp(0.75rem, 1.6vw, 1.5rem);
+  --grid-max: 1640px;
+  --cols: 4;
+  /* from the grid's content edge out to the viewport edge */
+  --edge: calc(max(0px, (100vw - var(--grid-max)) / 2) + var(--margin));
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  /* the air between things: small, large, and between sections */
+  --gap-s: clamp(4rem, 8vw, 7.5rem);
+  --gap-l: clamp(7rem, 14vw, 13rem);
+  --gap-xl: clamp(9rem, 19vw, 18rem);
+  --gap-block: clamp(3rem, 6vw, 6rem);
+  /* how tall the curved edge between two differently coloured sections is */
+  --curve: clamp(2.5rem, 8vw, 8rem);
+
+  /* ── motion ── */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-draw: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --d-hover: 180ms;
+  --d-state: 320ms;
+  --d-reveal: 600ms;
+  --d-line: 800ms;
+  --d-max: 900ms;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --cols: 8;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --cols: 12;
+  }
 }
 
 .dark {
-  --background: #0f0f0f;
-  --surface: #141414;
-  --surface-2: #1a1a1a;
-  --foreground: #f2f2f2;
-  --muted: #b3b3b3;
-  --faint: #7d7d7d;
-  --line: #262626;
-  --panel: #141414;
-  --panel-hover: #1a1a1a;
-  --accent: hsl(221 100% 65%);
-  --glow: rgba(34, 102, 255, 0.28);
+  color-scheme: dark;
+
+  /* a neutral studio grey; the lit backdrop itself is .studio-light below */
+  --background: #2b2b2d;
+  --surface: #353537;
+  --surface-2: #404043;
+  --foreground: #f5f1ea;
+  --muted: #c4beb4;
+  --faint: #a6a097;
+  --line: rgba(245, 241, 234, 0.14);
+  --panel: #353537;
+  --panel-hover: #404043;
+  --accent: #9fb0ff;
+  --glow: rgba(159, 176, 255, 0.18);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --mat-light: #f4f0e8;
+
+  --shadow-slip: 0 1px 1px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 40px 70px -34px rgba(0, 0, 0, 0.85);
+  --shadow-sheet: -24px 0 60px -30px rgba(0, 0, 0, 0.85);
 }
 
-/* ── human mode — warm, wholesome, zero KPIs ── */
-.human {
-  --background: #f9f4ea;
-  --surface: #f2eadb;
-  --surface-2: #eadfc9;
-  --foreground: #40332a;
-  --muted: #79685a;
-  --faint: #a3907c;
-  --line: #e3d5bf;
-  --panel: #f2eadb;
-  --panel-hover: #eadfc9;
-  --accent: #d9704a;
-  --glow: rgba(217, 112, 74, 0.22);
+/* ── tones ───────────────────────────────────────────────────────
+   Every section now sits on the same global background (the fixed fluid
+   layer shows through all of them), so a tone no longer fills its section
+   or recolours its text. It only gives the section its accent colour, and
+   only on the dark ground, where those accents were chosen to read. */
+.dark .tone-ink,
+.dark .tone-cobalt,
+.dark .tone-butter {
+  --accent: var(--yellow);
+  --pencil: var(--yellow);
+  --focus: var(--yellow);
+}
+.dark .tone-peach {
+  --accent: #ff9b7d;
+  --pencil: #ff9b7d;
+  --focus: #ff9b7d;
+}
+.dark .tone-lilac {
+  --accent: var(--lavender);
+  --pencil: var(--lavender);
+  --focus: var(--lavender);
 }
 
-.dark.human {
-  --background: #211a13;
-  --surface: #2a2119;
-  --surface-2: #332920;
-  --foreground: #f3e8d8;
-  --muted: #c4b09b;
-  --faint: #8d7a66;
-  --line: #3c3125;
-  --panel: #2a2119;
-  --panel-hover: #332920;
-  --accent: #e8926b;
-  --glow: rgba(232, 146, 107, 0.25);
+/* paper: a light object lying on a coloured section (the receipt, a memory card).
+   The same in both themes: paper is paper. */
+.tone-paper {
+  --background: var(--ivory);
+  --surface: #fcf9f3;
+  --surface-2: #ece5d7;
+  --foreground: var(--ink);
+  --muted: #5c574e;
+  --faint: #716a5e;
+  --line: #ded6c6;
+  --accent: var(--cobalt);
+  --pencil: var(--cobalt);
+  --focus: var(--cobalt);
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+/* charcoal: where the professional record lives */
+.tone-ink {
+  --background: #1c1b19;
+  --surface: #272522;
+  --surface-2: #34312c;
+  --foreground: #f6f1e7;
+  --muted: #c0b8aa;
+  --faint: #9d9588;
+  --line: #3d3932;
+  --accent: var(--yellow);
+  --pencil: var(--yellow);
+  --focus: var(--yellow);
+}
+.dark .tone-ink {
+  --background: #0c0b0a;
+  --surface: #181614;
+  --surface-2: #24211e;
+  --line: #2d2a25;
+}
+
+/* cobalt: the close */
+.tone-cobalt {
+  --background: var(--cobalt);
+  --surface: #3654ee;
+  --surface-2: #1c38c9;
+  --foreground: #f6f1e7;
+  --muted: #dbe0fb;
+  --faint: #c3cbf8;
+  --line: rgba(246, 241, 231, 0.28);
+  --accent: var(--yellow);
+  --pencil: var(--yellow);
+  --focus: var(--yellow);
+}
+.dark .tone-cobalt {
+  --background: #1d37c2;
+  --surface: #2a45d6;
+  --surface-2: #162ba0;
+}
+
+/* peach: the personal pages */
+.tone-peach {
+  --background: #f9d9c8;
+  --surface: #fde9de;
+  --surface-2: #f3c7b0;
+  --foreground: var(--ink);
+  --muted: #59493f;
+  --faint: #6e5c52;
+  --line: #eec1ab;
+  --accent: #a83312;
+  --pencil: #a83312;
+  --focus: #a83312;
+}
+.dark .tone-peach {
+  --background: #33211a;
+  --surface: #402a21;
+  --surface-2: #4d3328;
+  --foreground: #f6ebe3;
+  --muted: #d3bcae;
+  --faint: #b29a8c;
+  --line: #553a2e;
+  --accent: #ff9b7d;
+  --pencil: #ff9b7d;
+  --focus: #ff9b7d;
+}
+
+/* butter: experiments */
+.tone-butter {
+  --background: #f7e8b0;
+  --surface: #fbf2cf;
+  --surface-2: #efd98c;
+  --foreground: var(--ink);
+  --muted: #584f33;
+  --faint: #6c6244;
+  --line: #e8d48d;
+  --accent: var(--cobalt);
+  --pencil: var(--cobalt);
+  --focus: var(--cobalt);
+}
+.dark .tone-butter {
+  --background: #322b14;
+  --surface: #3e361b;
+  --surface-2: #4b4222;
+  --foreground: #f6efd9;
+  --muted: #d0c59f;
+  --faint: #ada27e;
+  --line: #554b28;
+  --accent: var(--yellow);
+  --pencil: var(--yellow);
+  --focus: var(--yellow);
+}
+
+/* lilac: a quiet interlude */
+.tone-lilac {
+  --background: #e6dffb;
+  --surface: #f1ecfd;
+  --surface-2: #d5caf6;
+  --foreground: var(--ink);
+  --muted: #4f4865;
+  --faint: #645c7c;
+  --line: #d2c7f3;
+  --accent: var(--cobalt);
+  --pencil: var(--cobalt);
+  --focus: var(--cobalt);
+}
+.dark .tone-lilac {
+  --background: #241f36;
+  --surface: #2e2845;
+  --surface-2: #393253;
+  --foreground: #efeafb;
+  --muted: #c2b9dc;
+  --faint: #a097bd;
+  --line: #40385c;
+  --accent: var(--lavender);
+  --pencil: var(--lavender);
+  --focus: var(--lavender);
 }
 
 @theme inline {
@@ -76,21 +287,50 @@
   --color-panel: var(--panel);
   --color-panel-hover: var(--panel-hover);
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --color-pencil: var(--pencil);
+  --color-scrim: var(--scrim);
+  --color-mat-dark: var(--mat-dark);
+  --color-mat-light: var(--mat-light);
+
+  /* the paints, for shapes and fields */
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+  --color-cobalt: var(--cobalt);
+  --color-coral: var(--coral);
+  --color-lavender: var(--lavender);
+  --color-yellow: var(--yellow);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-borel), cursive;
+
+  --breakpoint-wide: 90rem;
+
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-draw: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* ── base ─────────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
+}
+/* a modal layer is open (src/lib/scroll-lock.ts); the gutter stays, so nothing shifts */
+html[data-locked] {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  text-rendering: optimizeLegibility;
+  /* clip, not hidden: shapes and images may pass the edge, sticky keeps working */
   overflow-x: clip;
 }
 
@@ -99,131 +339,877 @@ body {
   color: var(--background);
 }
 
-/* handwritten annotations — Borel, the quirk from the old site */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  /* emphasis is weight, never italics: Archivo has no italic here */
+  strong,
+  b {
+    font-weight: 640;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Type roles. Utilities, so `lg:t-h2` and friends work.
+   Archivo sets everything printed; Newsreader italic is Shiv talking.
+   ════════════════════════════════════════════════════════════════ */
+
+/* a word or two, as wide as the page */
+@utility t-mega {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(4.25rem, 19vw, 21rem);
+  font-weight: 780;
+  font-variation-settings: "wdth" 80;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+}
+@utility t-display-xl {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(3.25rem, 14.6vw, 5.25rem);
+  font-weight: 760;
+  font-variation-settings: "wdth" 84;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  @media (min-width: 40rem) {
+    font-size: clamp(3.5rem, min(9.4vw, 14svh), 11.5rem);
+  }
+}
+@utility t-display-l {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 6.2vw, 7rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+@utility t-figure {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(3.5rem, 9vw, 9.5rem);
+  font-weight: 760;
+  font-variation-settings: "wdth" 80;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@utility t-h2 {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.1vw, 3.25rem);
+  font-weight: 620;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+@utility t-lede {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 3.75rem);
+  font-weight: 360;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+@utility t-statement {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.375rem, 2.1vw, 2.125rem);
+  font-weight: 420;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.22;
+  letter-spacing: -0.014em;
+}
+@utility t-body-l {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.6;
+  letter-spacing: -0.006em;
+}
+@utility t-body {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+@utility t-caption {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+@utility t-label {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+/* Newsreader roman: long personal reading and articles */
+@utility t-reading {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: normal;
+  line-height: 1.75;
+  letter-spacing: 0;
+  max-width: 62ch;
+}
+/* Newsreader italic: Shiv talking. Asides, summaries, notes. */
+@utility t-voice {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* the italic turn inside a display line */
+@utility t-turn {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: 1.04em;
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+}
+/* indices, years, dates, stacks. Never above 13px, never a sentence. */
+@utility t-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variation-settings: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* handwriting, sparingly */
+@utility t-hand {
+  font-family: var(--font-borel), cursive;
+  font-size: clamp(1.125rem, 1.4vw, 1.5rem);
+  font-weight: 400;
+  font-variation-settings: normal;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@utility nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* the 404 page's flourish (kept from the previous site) */
 .handwritten {
   font-family: var(--font-borel), cursive;
   font-weight: 400;
   color: var(--faint);
 }
 
-/* the cover letter — ruled paper in Caveat. Every vertical gap inside is a
-   multiple of --rule, so the writing always sits on the lines. Paper, ink and
-   rules come from the theme tokens: light, dark and the life side all work. */
-.letter-paper {
-  --rule: 2.25rem;
-  --margin: 2.75rem;
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.4rem;
-  line-height: var(--rule);
-  color: var(--foreground);
-  background-color: var(--surface);
-  background-image:
-    linear-gradient(
-      to right,
-      transparent calc(var(--margin) - 1px),
-      color-mix(in srgb, var(--accent) 35%, transparent) calc(var(--margin) - 1px),
-      color-mix(in srgb, var(--accent) 35%, transparent) var(--margin),
-      transparent var(--margin)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(var(--rule) - 1px),
-      var(--line) calc(var(--rule) - 1px),
-      var(--line) var(--rule)
+/* ════════════════════════════════════════════════════════════════
+   Layout. One measure and one set of columns (4, 8 from 640px, 12
+   from 1024px), used loosely: sections place things off the columns
+   as often as on them.
+   ════════════════════════════════════════════════════════════════ */
+
+/* the page measure: centred, capped, with the page margin as padding */
+@utility wrap {
+  position: relative;
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+/* the columns alone, for a grid nested inside a wrap */
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+/* wrap + columns in one element */
+@utility grid-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+/* run a grid child out to the viewport edge (clipped there by the body) */
+@utility bleed-l {
+  margin-left: calc(var(--edge) * -1);
+}
+@utility bleed-r {
+  margin-right: calc(var(--edge) * -1);
+}
+@utility bleed-x {
+  margin-inline: calc(var(--edge) * -1);
+}
+/* the reading measure */
+@utility measure {
+  max-width: 62ch;
+}
+/* a surface in the page's own colour (menus, sticky bars) */
+@utility paper {
+  background-color: var(--background);
+}
+
+@utility shadow-slip {
+  box-shadow: var(--shadow-slip);
+}
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+@utility shadow-sheet {
+  box-shadow: var(--shadow-sheet);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Entrances. Content is in the server HTML and visible by default;
+   the start state applies only once the inline head script has marked
+   the document (html[data-js]) and until RevealProvider sets data-in.
+   ════════════════════════════════════════════════════════════════ */
+
+/* up: blocks rising a little as they arrive */
+[data-reveal="up"] {
+  transition:
+    opacity var(--d-reveal) var(--ease-reveal),
+    transform var(--d-reveal) var(--ease-reveal);
+  transition-delay: calc(var(--i, 0) * var(--step, 60ms));
+}
+html[data-js] [data-reveal="up"]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* line: a display line rising out of its own clipped box.
+   The attribute sits on the clipping wrapper; its child is what moves. */
+.line {
+  display: block;
+  overflow: visible clip;
+  /* room for ascenders and descenders at tight leading */
+  padding-block: 0.1em 0.18em;
+  margin-block: -0.1em -0.18em;
+}
+.line > .line-in {
+  display: block;
+}
+[data-reveal="line"] > .line-in {
+  transition: transform var(--d-line) var(--ease-reveal);
+  transition-delay: calc(var(--i, 0) * var(--step, 90ms));
+}
+html[data-js] [data-reveal="line"]:not([data-in]) > .line-in {
+  transform: translateY(112%);
+}
+
+/* plate: an image unmasked from the bottom while it settles from 112% */
+[data-reveal="plate"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--d-max) var(--ease-reveal);
+}
+[data-reveal="plate"] > .plate-in {
+  transition: transform 1200ms var(--ease-reveal);
+}
+html[data-js] [data-reveal="plate"]:not([data-in]) {
+  clip-path: inset(100% 0 0 0);
+}
+html[data-js] [data-reveal="plate"]:not([data-in]) > .plate-in {
+  transform: scale(1.12);
+}
+
+/* grow: a shape swelling into place */
+[data-reveal="grow"] {
+  transition:
+    scale var(--d-max) var(--ease-reveal),
+    opacity var(--d-reveal) var(--ease-reveal);
+  transition-delay: calc(var(--i, 0) * var(--step, 80ms));
+}
+html[data-js] [data-reveal="grow"]:not([data-in]) {
+  scale: 0.6;
+  opacity: 0;
+}
+
+/* pencil: notes written in from the left.
+   Negative insets keep a stroke that leaves the box visible. */
+[data-reveal="pencil"] {
+  clip-path: inset(-80px -80px -80px -80px);
+  transition: clip-path 600ms var(--ease-draw);
+  transition-delay: calc(300ms + var(--i, 0) * 60ms);
+}
+html[data-js] [data-reveal="pencil"]:not([data-in]) {
+  clip-path: inset(-80px 100% -80px -80px);
+}
+
+/* print: the receipt feeding out of its slot, top to bottom, once.
+   Negative insets leave its shadow unclipped. */
+[data-reveal="print"] {
+  clip-path: inset(-40px -40px -40px -40px);
+  transition: clip-path 750ms var(--ease-draw);
+}
+html[data-js] [data-reveal="print"]:not([data-in]) {
+  clip-path: inset(-40px -40px 100% -40px);
+}
+
+/* enter: the same looks as keyframes that run on load with no JavaScript.
+   Hero only, so the first screen never waits for hydration. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes enter-line {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes enter-pencil {
+  from {
+    clip-path: inset(-80px 100% -80px -80px);
+  }
+  to {
+    clip-path: inset(-80px -80px -80px -80px);
+  }
+}
+/* a stone dropping onto the pile and settling */
+@keyframes enter-drop {
+  0% {
+    opacity: 0;
+    translate: 0 -46vh;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    translate: 0 0;
+  }
+  82% {
+    translate: 0 -1.2%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+[data-enter="up"] {
+  animation: enter-up var(--d-reveal) var(--ease-reveal) both;
+  animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 60ms);
+}
+[data-enter="line"] > .line-in {
+  animation: enter-line var(--d-line) var(--ease-reveal) both;
+  animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 90ms);
+}
+[data-enter="pencil"] {
+  animation: enter-pencil 600ms var(--ease-draw) both;
+  animation-delay: calc(var(--delay, 300ms) + var(--i, 0) * 60ms);
+}
+[data-enter="drop"] {
+  animation: enter-drop 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 130ms);
+}
+
+/* In the components layer, so a Tailwind utility on the same element wins. */
+@layer components {
+  /* ── stones: the organic shapes the page is built from ──
+     One element, an uneven border-radius, a paint. No SVG, no filters. */
+  .stone {
+    display: block;
+    border-radius: 58% 42% 47% 53% / 52% 46% 54% 48%;
+  }
+  .stone[data-shape="b"] {
+    border-radius: 43% 57% 52% 48% / 58% 51% 49% 42%;
+  }
+  .stone[data-shape="c"] {
+    border-radius: 63% 37% 41% 59% / 44% 58% 42% 56%;
+  }
+  .stone[data-shape="d"] {
+    border-radius: 49% 51% 62% 38% / 61% 40% 60% 39%;
+  }
+  .stone[data-shape="pebble"] {
+    border-radius: 50% 50% 46% 54% / 62% 60% 40% 38%;
+  }
+  .stone[data-shape="round"] {
+    border-radius: 9999px;
+  }
+
+  /* ── note: the pencil in the margin ── */
+  .note {
+    position: relative;
+    display: inline-block;
+    max-width: 22ch;
+    color: var(--pencil);
+    rotate: var(--note-rotate, -2deg);
+  }
+  .note-stroke {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  /* ── buttons: few, round, filled ── */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding-inline: 24px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    isolation: isolate;
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .btn-face,
+  .btn-wipe {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  /* the hover layer wipes across with the colours changed (clip-path only) */
+  .btn-wipe {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    background: var(--accent);
+    color: var(--background);
+    clip-path: inset(0 100% 0 0 round 9999px);
+    transition: clip-path var(--d-state) var(--ease-ui);
+  }
+  .btn[data-variant="outline"] {
+    background: transparent;
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1.5px var(--foreground);
+  }
+  .btn[data-variant="outline"] > .btn-wipe {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .btn[data-variant="accent"] {
+    background: var(--accent);
+    color: var(--background);
+  }
+  .btn[data-variant="accent"] > .btn-wipe {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  @media (hover: hover) {
+    .btn:hover > .btn-wipe {
+      clip-path: inset(0 0 0 0 round 9999px);
+    }
+  }
+  .btn:focus-visible > .btn-wipe {
+    clip-path: inset(0 0 0 0 round 9999px);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn:disabled > .btn-wipe {
+    display: none;
+  }
+
+  /* small round control: theme, palette, close, arrows */
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    box-shadow: var(--shadow-slip);
+    transition:
+      color var(--d-hover) var(--ease-ui),
+      scale var(--d-hover) var(--ease-ui);
+  }
+  @media (hover: hover) {
+    .icon-button:hover {
+      color: var(--foreground);
+      scale: 1.06;
+    }
+  }
+
+  /* ── hover language ── */
+
+  /* a text link draws its underline from the left */
+  .u-link {
+    position: relative;
+    display: inline-block;
+  }
+  .u-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--d-state) var(--ease-ui);
+  }
+  /* …and nudges its icon */
+  .u-link > svg,
+  .u-nudge {
+    transition: transform var(--d-hover) var(--ease-ui);
+  }
+  @media (hover: hover) {
+    .u-link:hover::after {
+      transform: scaleX(1);
+    }
+    .u-link:hover > svg,
+    a:hover > .u-nudge,
+    button:hover > .u-nudge,
+    summary:hover .u-nudge {
+      transform: translateX(4px);
+    }
+    a:hover > .u-nudge[data-dir="up-right"],
+    .u-link:hover > svg[data-dir="up-right"] {
+      transform: translate(3px, -3px);
+    }
+    a:hover > .u-nudge[data-dir="down"],
+    .u-link:hover > svg[data-dir="down"] {
+      transform: translateY(4px);
+    }
+    a:hover > .u-nudge[data-dir="up"],
+    .u-link:hover > svg[data-dir="up"] {
+      transform: translateY(-4px);
+    }
+  }
+  .u-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+  /* an underline that is always there (links inside running text) */
+  .u-link[data-always]::after {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+  @media (hover: hover) {
+    .u-link[data-always]:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* a paper object straightens and lifts */
+  .u-slip {
+    rotate: var(--tilt, 0deg);
+    transition:
+      rotate var(--d-state) var(--ease-ui),
+      translate var(--d-state) var(--ease-ui);
+  }
+  @media (hover: hover) {
+    .u-slip:hover {
+      rotate: 0deg;
+      translate: 0 -4px;
+    }
+  }
+
+  /* ── images in a frame whose shape is fixed before they load ── */
+  .plate {
+    position: relative;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .plate[data-mat="light"] {
+    background: var(--mat-light);
+  }
+  .plate[data-mat="dark"] {
+    background: var(--mat-dark);
+  }
+  .plate-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .plate-in {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ── folds: <details> used for progressive disclosure ──
+     Native, so it works with the keyboard and without JavaScript. */
+  .fold > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  /* a plus that turns into a cross */
+  .fold-mark {
+    transition: rotate var(--d-state) var(--ease-ui);
+  }
+  .fold[open] > summary .fold-mark {
+    rotate: 45deg;
+  }
+  .fold-title {
+    transition:
+      translate var(--d-state) var(--ease-ui),
+      color var(--d-state) var(--ease-ui);
+  }
+  @media (hover: hover) {
+    .fold:not([open]) > summary:hover .fold-title {
+      translate: 14px 0;
+      color: var(--accent);
+    }
+  }
+  .fold[open] > summary .fold-title {
+    color: var(--accent);
+  }
+  /* words that swap when the fold opens ("keep reading" / "that's the letter") */
+  .fold[open] > summary .fold-closed,
+  .fold:not([open]) > summary .fold-opened {
+    display: none;
+  }
+  /* where the browser can, the fold opens smoothly; elsewhere it simply opens */
+  @supports (interpolate-size: allow-keywords) {
+    .fold {
+      interpolate-size: allow-keywords;
+    }
+    .fold::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 550ms var(--ease-reveal),
+        content-visibility 550ms allow-discrete;
+    }
+    .fold[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* ── kbd chip ── */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  /* ── the receipt (one deliberate paper object) ── */
+  .dashed-row {
+    border-bottom: 1px dashed color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .barcode {
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 4px,
+      currentColor 4px 5px,
+      transparent 5px 9px,
+      currentColor 9px 12px,
+      transparent 12px 14px
     );
-  /* lift each rule from the bottom of its line box up to the baseline */
-  background-position: 0 calc(0.42em - var(--rule) / 2);
-  padding: calc(var(--rule) * 2) 1.5rem calc(var(--rule) * 2) calc(var(--margin) + 1rem);
-}
-.letter-paper > * + * {
-  margin-top: var(--rule);
-}
-.letter-paper strong {
-  font-weight: 700;
-}
-@container (min-width: 48rem) {
-  .letter-paper {
-    --rule: 2.6rem;
-    --margin: 4.5rem;
-    font-size: 1.7rem;
-    padding-right: 4rem;
-    padding-left: calc(var(--margin) + 1.75rem);
+  }
+
+  /* ── guestbook notes ── */
+  .note-butter {
+    background: #fdf3c7;
+    color: #4a3f10;
+  }
+  .note-mint {
+    background: #d8f5e3;
+    color: #12402a;
+  }
+  .note-sky {
+    background: #d9ecfd;
+    color: #10334f;
+  }
+  .note-blush {
+    background: #fde0e4;
+    color: #4e1b25;
+  }
+  .note-lilac {
+    background: #e8e0fd;
+    color: #2f2352;
+  }
+  .dark .note-butter {
+    background: #4a4110;
+    color: #fdf3c7;
+  }
+  .dark .note-mint {
+    background: #12402a;
+    color: #d8f5e3;
+  }
+  .dark .note-sky {
+    background: #10334f;
+    color: #d9ecfd;
+  }
+  .dark .note-blush {
+    background: #4e1b25;
+    color: #fde0e4;
+  }
+  .dark .note-lilac {
+    background: #2f2352;
+    color: #e8e0fd;
+  }
+
+  /* ── markdown (article reader) ── */
+  .md-body {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-links: var(--accent);
+    --tw-prose-quotes: var(--muted);
+    --tw-prose-quote-borders: var(--accent);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-hr: var(--line);
+    --tw-prose-counters: var(--faint);
+    --tw-prose-bullets: var(--faint);
+    --tw-prose-captions: var(--faint);
+    --tw-prose-th-borders: var(--line);
+    --tw-prose-td-borders: var(--line);
+    --tw-prose-pre-bg: var(--surface-2);
+    --tw-prose-pre-code: var(--foreground);
+  }
+  .md-body :where(h1, h2, h3, h4) {
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+  .md-body :where(code, pre) {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+  }
+  .md-body :where(code):not(:where(pre code)) {
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.8em;
+    font-weight: 400;
+  }
+  .md-body :where(code):not(:where(pre code))::before,
+  .md-body :where(code):not(:where(pre code))::after {
+    content: "";
+  }
+  .md-body :where(pre) {
+    border-radius: 10px;
+    font-size: 0.78em;
+    line-height: 1.6;
+  }
+  .md-body :where(img) {
+    border-radius: 6px;
   }
 }
 
-/* glass — floating chrome (nav pill, palette) */
-.glass {
-  background: color-mix(in srgb, var(--background) 65%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--line);
+/* ── projects (sections/work) ──
+   Outside the components layer on purpose: these are states, and must win
+   over the layout utilities on the same elements. */
+
+/* a preview frame: square corners, a hairline, nothing else */
+.spot-frame {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.spot-rule {
+  height: 1px;
+  background: var(--line);
 }
 
-/* soft blue bloom, used very sparingly */
-.glow-accent {
-  box-shadow: 0 0 40px var(--glow);
+/* a project row: names dim slightly while another row is open */
+.work-title {
+  color: color-mix(in srgb, var(--foreground) 86%, transparent);
+  transition: color 450ms var(--ease-ui);
+}
+.work-row[data-open] .work-title {
+  color: var(--foreground);
+}
+.work-list[data-has-open] .work-row:not([data-open]) .work-title {
+  color: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
+.work-list[data-has-open] .work-row:not([data-open]) .work-meta {
+  opacity: 0.45;
+}
+.work-meta {
+  transition: opacity 450ms var(--ease-ui);
+}
+/* the faint luminous edge of the open row */
+.work-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(244, 239, 229, 0.035) 30%, rgba(244, 239, 229, 0.035) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 239, 229, 0.16),
+    inset 0 -1px 0 rgba(244, 239, 229, 0.1);
+  transition: opacity 500ms var(--ease-ui);
+}
+.work-row[data-open]::after {
+  opacity: 1;
 }
 
-/* kbd chip for ⌘K hints */
-.kbd {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
-  line-height: 1;
-  padding: 4px 6px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
+/* ── the backdrop: two fixed layers behind the whole page ──────────
+   1. .studio-light: the grey, lit like a studio cyclorama: one broad,
+      even light from above, spread across the full width, falling off
+      softly towards the floor. Static.
+   2. .fluid-layer: the cursor's black liquid (components/site/FluidCursor).
+   Everything on the page paints above both. The body itself is left
+   transparent on the dark ground, so no section can cover the backdrop. */
+.studio-light {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--background);
 }
-
-/* horizontal rails — hide scrollbar, keep scrollability */
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+.dark .studio-light {
+  background:
+    /* the broad light, wider than the screen so it never reads as a spot */
+    radial-gradient(150% 95% at 50% -12%, #58585c 0%, #434346 34%, #333336 62%, rgba(42, 42, 45, 0) 84%),
+    /* a soft floor at the bottom edge */
+    linear-gradient(to top, #1f1f21 0%, rgba(31, 31, 33, 0) 28%),
+    #2a2a2d;
 }
-.no-scrollbar::-webkit-scrollbar {
+.dark body {
+  background: transparent;
+}
+.fluid-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1400ms var(--ease-ui);
+}
+.fluid-layer[data-live] {
+  opacity: 1;
+  transition-duration: 260ms;
+}
+html:not(.dark) .fluid-layer {
   display: none;
 }
 
-/* receipt card details */
-.receipt-edge {
-  /* perforated top/bottom edge via radial gradient */
-  --hole: var(--background);
-  background-image: radial-gradient(
-    circle at 8px 50%,
-    var(--hole) 4px,
-    transparent 4.5px
-  );
-  background-size: 16px 100%;
-  height: 8px;
-}
-.dashed-row {
-  border-bottom: 1px dashed var(--line);
-}
-.barcode {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--foreground) 0 2px,
-    transparent 2px 4px,
-    var(--foreground) 4px 5px,
-    transparent 5px 9px,
-    var(--foreground) 9px 12px,
-    transparent 12px 14px
-  );
-}
-
-/* ── polaroid frames (memory board) ─────────── */
-.polaroid {
-  background: #fffdf7;
-  box-shadow: 0 6px 22px rgba(60, 40, 20, 0.18);
-}
-.dark .polaroid {
-  background: #efe6d6;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
-}
-
-/* ── dobby (the little helper) ──────────────── */
+/* ── dobby (the little helper) ── */
 :root {
   --dobby-skin: #f2e3cd;
   --dobby-line: #4a3b2a;
@@ -237,88 +1223,40 @@ body {
   --dobby-blush: #e08b74;
 }
 
-/* ── sticky notes (visitor wall) ───────────── */
-.note-butter {
-  background: #fdf3c7;
-  color: #4a3f10;
-}
-.note-mint {
-  background: #d8f5e3;
-  color: #12402a;
-}
-.note-sky {
-  background: #d9ecfd;
-  color: #10334f;
-}
-.note-blush {
-  background: #fde0e4;
-  color: #4e1b25;
-}
-.note-lilac {
-  background: #e8e0fd;
-  color: #2f2352;
-}
-.dark .note-butter {
-  background: #4a4110;
-  color: #fdf3c7;
-}
-.dark .note-mint {
-  background: #12402a;
-  color: #d8f5e3;
-}
-.dark .note-sky {
-  background: #10334f;
-  color: #d9ecfd;
-}
-.dark .note-blush {
-  background: #4e1b25;
-  color: #fde0e4;
-}
-.dark .note-lilac {
-  background: #2f2352;
-  color: #e8e0fd;
-}
-
-/* ── markdown (blog reader) ────────────────── */
-.md-body {
-  --tw-prose-body: var(--muted);
-  --tw-prose-headings: var(--foreground);
-  --tw-prose-bold: var(--foreground);
-  --tw-prose-links: var(--accent);
-  --tw-prose-quotes: var(--muted);
-  --tw-prose-quote-borders: var(--line);
-  --tw-prose-code: var(--foreground);
-  --tw-prose-hr: var(--line);
-  --tw-prose-counters: var(--faint);
-  --tw-prose-bullets: var(--faint);
-  --tw-prose-captions: var(--faint);
-  --tw-prose-th-borders: var(--line);
-  --tw-prose-td-borders: var(--line);
-  --tw-prose-pre-bg: var(--surface-2);
-  --tw-prose-pre-code: var(--foreground);
-}
-.md-body :where(code):not(:where(pre code)) {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-size: 0.875em;
-  font-weight: 400;
-}
-.md-body :where(code):not(:where(pre code))::before,
-.md-body :where(code):not(:where(pre code))::after {
-  content: "";
-}
-.md-body :where(pre) {
-  border: 1px solid var(--line);
-}
-
+/* ════════════════════════════════════════════════════════════════
+   Reduced motion: everything in its end state, nothing travels.
+   ════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+  html[data-js] [data-reveal]:not([data-in]),
+  html[data-js] [data-reveal]:not([data-in]) > .line-in,
+  html[data-js] [data-reveal]:not([data-in]) > .plate-in {
+    opacity: 1;
+    transform: none;
+    scale: none;
+  }
+  html[data-js] [data-reveal="plate"]:not([data-in]) {
+    clip-path: inset(0 0 0 0);
+  }
+  html[data-js] [data-reveal="pencil"]:not([data-in]) {
+    clip-path: inset(-80px -80px -80px -80px);
+  }
+  html[data-js] [data-reveal="print"]:not([data-in]) {
+    clip-path: inset(-40px -40px -40px -40px);
+  }
+  [data-enter],
+  [data-enter] > .line-in {
+    animation: none !important;
+  }
+  .u-slip:hover {
+    translate: none;
   }
 }

@@ -24,6 +24,12 @@ type Project = {
 
 const STORY_KINDS = ["decision", "feature", "metric", "challenge", "quirk"];
 const LEVELS = ["advanced", "intermediate", "beginner"];
+/* which part of Selected work a level puts the project in (stored values unchanged) */
+const LEVEL_LABELS: Record<string, string> = {
+  advanced: "Advanced projects (advanced)",
+  intermediate: "Advanced projects (intermediate)",
+  beginner: "Hobby projects (beginner)",
+};
 
 type Draft = {
   id: string;
@@ -150,12 +156,12 @@ export function ProjectsTab() {
             <select
               value={draft.level}
               onChange={(e) => setDraft((d) => ({ ...d, level: e.target.value }))}
-              aria-label="Difficulty tier"
+              aria-label="Which list it shows in: advanced or hobby"
               className={inputCls}
             >
               {LEVELS.map((level) => (
                 <option key={level} value={level}>
-                  {level}
+                  {LEVEL_LABELS[level] ?? level}
                 </option>
               ))}
             </select>
