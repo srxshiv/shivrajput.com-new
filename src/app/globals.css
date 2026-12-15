@@ -1209,6 +1209,143 @@ html:not(.dark) .fluid-layer {
   display: none;
 }
 
+/* ── the hero's skill constellation (sections/hero/Constellation) ── */
+.star-edge {
+  stroke: color-mix(in srgb, var(--foreground) 24%, transparent);
+  stroke-width: 1;
+  fill: none;
+  transition:
+    stroke 450ms var(--ease-reveal),
+    opacity 450ms var(--ease-reveal);
+  /* faded in once on load, after the stars */
+  animation: star-fade 900ms var(--ease-ui) both;
+  animation-delay: calc(700ms + var(--i, 0) * 30ms);
+}
+/* the ring joining the four groups is fainter than the spokes */
+.star-edge[data-group] {
+  stroke: color-mix(in srgb, var(--foreground) 13%, transparent);
+}
+.star-edge[data-state="lit"] {
+  stroke: var(--accent);
+}
+.star-edge[data-state="dim"] {
+  opacity: 0.3;
+}
+@keyframes star-fade {
+  from {
+    opacity: 0;
+  }
+}
+.star-dot {
+  width: 5px;
+  height: 5px;
+  background: color-mix(in srgb, var(--foreground) 70%, transparent);
+  transition:
+    background-color 450ms var(--ease-reveal),
+    transform 600ms var(--ease-reveal),
+    box-shadow 450ms var(--ease-reveal),
+    opacity 450ms var(--ease-reveal);
+}
+.star[data-primary] .star-dot {
+  width: 11px;
+  height: 11px;
+  background: var(--foreground);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+.star-label {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.82rem);
+  color: var(--muted);
+  transition:
+    color 450ms var(--ease-reveal),
+    opacity 450ms var(--ease-reveal);
+}
+.star[data-primary] .star-label {
+  font-size: clamp(0.66rem, 0.63rem + 0.1vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+/* stars fade in once; their position belongs to the physics (inline transform) */
+.star {
+  animation: star-fade 700ms var(--ease-ui) both;
+  animation-delay: calc(450ms + var(--i, 0) * 40ms);
+}
+.star[data-state="lit"] .star-dot {
+  background: var(--accent);
+  transform: scale(1.6);
+}
+.star[data-state="lit"] .star-label {
+  color: var(--foreground);
+}
+.star[data-state="dim"] .star-dot,
+.star[data-state="dim"] .star-label {
+  opacity: 0.32;
+}
+.star:focus-visible .star-dot {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .star-edge {
+    animation: none !important;
+  }
+}
+
+/* ── the letter in About: handwriting on ruled notebook lines ──
+   One rhythm (--rule) sets the line height, the ruled lines and the gap
+   between paragraphs, so every line of text sits on a rule. */
+.letter-sheet {
+  --rule: clamp(2.6rem, 2rem + 2.3vw, 4.1rem);
+  /* where the rule falls inside each line: just under the handwriting's baseline */
+  --rule-at: 0.8;
+  position: relative;
+  font-family: var(--font-caveat), cursive;
+  font-size: calc(var(--rule) * 0.6);
+  line-height: var(--rule);
+  font-weight: 450;
+  color: var(--foreground);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule) * var(--rule-at) - 1px),
+    color-mix(in srgb, var(--foreground) 16%, transparent) calc(var(--rule) * var(--rule-at) - 1px),
+    color-mix(in srgb, var(--foreground) 16%, transparent) calc(var(--rule) * var(--rule-at)),
+    transparent calc(var(--rule) * var(--rule-at))
+  );
+  background-size: 100% var(--rule);
+  background-repeat: repeat-y;
+}
+/* a paragraph ends, one empty ruled line, the next begins */
+.letter-sheet > * + * {
+  margin-top: var(--rule);
+}
+.letter-sheet .letter-greeting {
+  font-weight: 700;
+}
+/* the signature takes two ruled lines, in the decorative hand */
+.letter-sheet .letter-sign {
+  font-family: var(--font-borel), cursive;
+  font-size: calc(var(--rule) * 0.62);
+  line-height: var(--rule);
+  /* Borel sits high in its line box; lower it onto the rule */
+  transform: translateY(calc(var(--rule) * 0.2));
+}
+/* fades only, so the writing never leaves its lines */
+[data-reveal="fade"] {
+  transition: opacity 900ms var(--ease-ui);
+  transition-delay: calc(var(--i, 0) * var(--step, 80ms));
+}
+html[data-js] [data-reveal="fade"]:not([data-in]) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-reveal="fade"]:not([data-in]) {
+    opacity: 1;
+  }
+}
+
 /* ── dobby (the little helper) ── */
 :root {
   --dobby-skin: #f2e3cd;

@@ -1,11 +1,12 @@
-import { Archivo, Newsreader, Geist_Mono, Borel } from "next/font/google";
+import { Archivo, Newsreader, Geist_Mono, Borel, Caveat } from "next/font/google";
 
 /**
  * Four faces, each with one job:
  *   Archivo      everything printed: display (heavy, narrow) and text
  *   Newsreader   Shiv's own voice (italic) and long personal reading (roman)
  *   Geist Mono   small measurements and indices; also what /admin is set in
- *   Borel        handwriting, used twice on the page and on the 404
+ *   Borel        decorative handwriting: signatures and the 404
+ *   Caveat       casual, readable handwriting: the letter in About
  */
 
 /* variable weight plus the width axis, so display type can be set narrow */
@@ -40,4 +41,12 @@ export const borel = Borel({
   preload: false,
 });
 
-export const fontVariables = `${archivo.variable} ${newsreader.variable} ${geistMono.variable} ${borel.variable}`;
+/* a readable everyday hand, for the letter written on ruled lines in About */
+export const caveat = Caveat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-caveat",
+  preload: false,
+});
+
+export const fontVariables = `${archivo.variable} ${newsreader.variable} ${geistMono.variable} ${borel.variable} ${caveat.variable}`;
