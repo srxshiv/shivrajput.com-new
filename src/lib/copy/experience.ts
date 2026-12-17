@@ -8,5 +8,4 @@ export const experience = {
     aria: "MedikZo, itemised: my own counts",
     hint: "pick it up",
   },
-  educationLabel: "Education",
 } as const;

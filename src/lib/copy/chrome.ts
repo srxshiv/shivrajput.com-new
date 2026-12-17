@@ -3,6 +3,8 @@ export const chrome = {
   top: "back to the top",
   navLabel: "Primary",
   resume: "Resume",
+  /** the résumé button on narrow phones */
+  resumeShort: "CV",
   menu: "Menu",
   close: "Close",
   menuLabel: "Site menu",
@@ -12,6 +14,18 @@ export const chrome = {
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
     toggle: "Toggle light and dark theme",
+    menu: "Theme and cursor",
+    ground: "Theme",
+    dark: "Dark",
+    light: "Light",
+    cursor: "Cursor",
+    ink: "Ink",
+    waves: "Waves",
+  },
+  nav: {
+    more: "More",
+    moreLabel: "More sections",
+    current: "You are reading",
   },
   palette: {
     open: "Open command palette",

@@ -27,7 +27,7 @@ export type SectionEntry = {
   label: string;
   /** the short name used in the navigation */
   navLabel: string;
-  /** true for the five links the floating nav shows */
+  /** true for the five main links the nav always shows; the rest open under "More" */
   inNav: boolean;
 };
 
@@ -86,7 +86,7 @@ export function resolveSections(data: HomeData): SectionEntry[] {
   const all: (Omit<SectionEntry, "number"> & { show: boolean })[] = [
     { id: "top", label: "Home", navLabel: "Home", inNav: true, show: true },
     { id: "about", label: "About", navLabel: "About", inNav: true, show: v.about },
-    { id: "work", label: "Selected work", navLabel: "Work", inNav: true, show: v.work },
+    { id: "work", label: "Selected work", navLabel: "Projects", inNav: true, show: v.work },
     {
       id: "experience",
       label: "Experience",
@@ -111,7 +111,7 @@ export function resolveSections(data: HomeData): SectionEntry[] {
     {
       id: "writing",
       label: guestbookOnly ? "Guestbook" : "Writing",
-      navLabel: guestbookOnly ? "Guestbook" : "Writing",
+      navLabel: guestbookOnly ? "Sticky notes" : "Writing",
       inNav: false,
       show: v.writing.any,
     },

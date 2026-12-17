@@ -66,7 +66,7 @@ export function Contact({ entry, sections }: { entry: SectionEntry; sections: Se
             </a>
             <div className="mt-(--sp-6) flex flex-wrap items-center gap-(--sp-3)">
               <Magnet>
-                <ButtonLink variant="accent" href={`mailto:${site.email}`} className="text-ink!">
+                <ButtonLink variant="accent" href={`mailto:${site.email}`} className="dark:text-ink!">
                   {T.email}
                 </ButtonLink>
               </Magnet>

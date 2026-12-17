@@ -1,13 +1,13 @@
 /** The About section: a letter, in Shiv's own words (keep the wording as written). */
 export const about = {
-  label: "A note from Shiv",
+  /** the small marker beside the section number */
+  marker: "A note from Shiv",
   title: "A little about me.",
-  greeting: "Hey, I'm Shiv.",
+  opening: "Hey, I'm Shiv.",
   paragraphs: [
-    "I've always been the kind of person who wants to know what's going on behind the scenes. Computers, software, the way things work. I find myself going down rabbit holes over things that probably don't need that much thought.",
-    "Somewhere along the way, that curiosity turned into building software. I enjoy taking an idea, figuring out how all its pieces fit together, and eventually seeing it work. Sometimes the most satisfying part isn't even the finished product. It's that one bug you've been staring at for hours finally making sense.",
-    "I work across the stack, but I'm just as interested in the fundamentals as I am in the tools. I use AI, of course, but I still want to know what's happening underneath the code, why a solution works and what might go wrong. I think that's a part of building software I'll never get tired of.",
-    "I'm still figuring things out, trying things, breaking things and building more. That's probably my favourite part of it all.",
+    "I've always been curious about how things work behind the scenes, from computers and software to the little details most people overlook. That curiosity eventually brought me to building software. I enjoy taking an idea, figuring out how its pieces fit together, and turning it into something real. I just find development oddly satisfying.",
+    "I enjoy working across the stack, but I'm just as interested in understanding the fundamentals as I am in learning new tools. At a first of its kind startup, I've had the opportunity to figure things out from scratch, take ownership, and adapt to problems I hadn't encountered before. I use AI and modern tools as part of my workflow, but I believe understanding what's happening underneath is what makes a good developer.",
+    "I'm always up for learning something new, taking on a challenge, and building things with good people. That's what keeps me excited about this field.",
   ],
   closing: "Glad you're here.",
   signature: "Shiv",

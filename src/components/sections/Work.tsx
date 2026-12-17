@@ -4,10 +4,9 @@ import { buildShowcase } from "@/lib/showcase";
 import { WorkShowcase } from "./work/WorkShowcase";
 
 /**
- * Selected work: an editorial list, with Advanced
- * and Hobby behind one switch. Which list a project belongs to is decided by
- * its level in /admin ("beginner" → hobby). MedikZo leads the advanced list
- * from data.ts.
+ * Selected work: an editorial list, with Advanced and Hobby behind one
+ * switch (Hobby shown first). Advanced is MedikZo alone, from data.ts; every
+ * project from the database is in Hobby (lib/showcase).
  */
 export function Work({
   entry,

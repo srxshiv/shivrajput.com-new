@@ -3,71 +3,94 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { SectionEntry } from "@/lib/sections";
 import { site } from "@/lib/data";
 import { COPY } from "@/lib/copy";
-import { Lines } from "@/components/motion/Lines";
+import { Magnet } from "@/components/motion/Magnet";
 import { Constellation } from "./hero/Constellation";
+import { HeroDepth, Layer } from "./hero/HeroDepth";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 /**
- * The first screen: SOFTWARE DEVELOPER, set as large as the screen allows,
- * with the name as a small signature above it, one line of description, two
- * quiet links, and the technologies as a constellation. Everything arrives
- * with CSS, so nothing waits for JavaScript.
+ * The first screen, composed like a magazine cover: the name and a short
+ * technical signature at the top left, the constellation of technologies at
+ * the top right, and SOFTWARE DEVELOPER across the foot of the screen, a
+ * display serif over a heavy grotesk.
+ *
+ * The headline rises out of clipped masks on load (CSS only, so nothing waits
+ * for JavaScript, and it never replays). On scroll each part recedes at its
+ * own depth (HeroDepth).
  */
 export function Hero({ entry }: { entry: SectionEntry; next?: SectionEntry; status?: string }) {
-  const [first, second] = COPY.hero.headline;
+  const T = COPY.hero;
+
   return (
-    <section
+    <HeroDepth
       id={entry.id}
-      aria-labelledby="top-title"
-      className="relative flex flex-col overflow-x-clip pt-[clamp(6.5rem,14svh,9rem)] lg:min-h-svh"
+      labelledBy="top-title"
+      className="hero relative flex flex-col pb-[clamp(1.5rem,4svh,3rem)] pt-[clamp(6.5rem,13svh,8.5rem)] lg:min-h-svh"
     >
-      <div className="wrap flex flex-1 flex-col">
-        {/* the name: a signature, not a headline */}
-        <p className="t-label tracking-[0.24em] text-muted" data-enter="up">
-          {site.name}
-        </p>
-
-        {/* the identity on the left, the technologies beside it */}
-        <div className="mt-(--sp-7) grid flex-1 items-center gap-x-[clamp(2rem,4vw,5rem)] gap-y-(--sp-8) lg:mt-0 lg:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)]">
-          <div>
-            <h1 id="top-title" className="sr-only">
-              {site.name}, {first} {second}
-            </h1>
-            <Lines
-              as="p"
-              mode="enter"
-              className="font-serif text-[clamp(3.3rem,min(13.6vw,20svh),6rem)] font-normal uppercase leading-[0.86] tracking-[-0.035em] lg:text-[clamp(5rem,min(9.1vw,18svh),12rem)]"
-              lines={[
-                { key: "a", content: first },
-                { key: "b", content: second },
-              ]}
-            />
-          </div>
-          <div className="w-full max-w-[560px] justify-self-end lg:max-w-none" data-enter="up" style={delay(500)}>
-            <Constellation />
-          </div>
-        </div>
-
-        {/* one line about the work, and the two ways on */}
-        <div
-          className="mt-(--sp-7) flex flex-col gap-(--sp-6) pb-(--sp-8) sm:flex-row sm:items-end sm:justify-between lg:mt-(--sp-6)"
-          data-enter="up"
-          style={delay(400)}
-        >
-          <p className="t-body-l max-w-[28em] text-muted">{COPY.hero.description}</p>
-          <p className="flex shrink-0 flex-wrap items-center gap-x-(--sp-7) gap-y-(--sp-3)">
-            <a href="#work" className="u-link t-label inline-flex items-center gap-2">
-              {COPY.hero.explore}
-              <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={2} data-dir="down" aria-hidden="true" />
-            </a>
-            <a href="#contact" className="u-link t-label inline-flex items-center gap-2">
-              {COPY.hero.contact}
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} data-dir="up-right" aria-hidden="true" />
-            </a>
+      <div className="hero-grid wrap flex-1">
+        {/* the name, small, and what the work spans */}
+        <Layer depth="meta" className="hero-meta">
+          <p className="flex flex-wrap items-center gap-x-(--sp-4) gap-y-(--sp-2)" data-enter="up" style={delay(60)}>
+            <span className="text-[0.95rem] font-medium tracking-[-0.01em]">{site.name}</span>
+            <span className="hero-rule" aria-hidden="true" />
+            <span className="t-mono uppercase tracking-[0.1em] text-faint">
+              {T.signature.map((word, i) => (
+                <span key={word}>
+                  {i > 0 ? <span className="px-[0.6em] opacity-60">·</span> : null}
+                  {word}
+                </span>
+              ))}
+            </span>
           </p>
-        </div>
+        </Layer>
+
+        {/* the identity: a display serif over a heavy grotesk */}
+        <Layer depth="title" as="h1" id="top-title" className="hero-title">
+          <span className="sr-only">{site.name}, </span>
+          <Layer depth="serif" as="span" className="hl-line hl-serif">
+            <span className="hl-mask">
+              <span className="hl-in" data-enter="rise" style={delay(160)}>
+                {T.headline.serif}
+              </span>
+            </span>
+          </Layer>{" "}
+          <Layer depth="grotesk" as="span" className="hl-line hl-grotesk">
+            <span className="hl-mask">
+              <span className="hl-in" data-enter="rise" style={delay(320)}>
+                {T.headline.grotesk}
+                <span className="hl-dot">.</span>
+              </span>
+            </span>
+          </Layer>
+        </Layer>
+
+        {/* what the work is, and the two ways on */}
+        <Layer depth="lede" className="hero-lede">
+          <div data-enter="up" style={delay(760)}>
+            <p className="t-body-l max-w-[25em] text-muted">{T.description}</p>
+            <p className="mt-(--sp-6) flex flex-wrap items-center gap-x-(--sp-7) gap-y-(--sp-3)">
+              <Magnet max={7} radius={40}>
+                <a href="#work" className="u-link t-label inline-flex items-center gap-2">
+                  {T.explore}
+                  <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={2} data-dir="down" aria-hidden="true" />
+                </a>
+              </Magnet>
+              <Magnet max={7} radius={40}>
+                <a href="#contact" className="u-link t-label inline-flex items-center gap-2">
+                  {T.contact}
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} data-dir="up-right" aria-hidden="true" />
+                </a>
+              </Magnet>
+            </p>
+          </div>
+        </Layer>
+
+        {/* the technologies, farthest back */}
+        <Layer depth="stars" className="hero-stars">
+          <Constellation />
+        </Layer>
       </div>
-    </section>
+    </HeroDepth>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { SectionEntry, SectionId } from "@/lib/sections";
@@ -20,10 +20,15 @@ export function MobileMenu({
   sections,
   active,
   onNavigate,
+  className,
+  children,
 }: {
   sections: SectionEntry[];
   active: SectionId;
   onNavigate: (to: SectionId) => void;
+  /** the trigger's look and content; a plain "Menu" by default */
+  className?: string;
+  children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const sheet = useRef<HTMLDivElement>(null);
@@ -40,9 +45,10 @@ export function MobileMenu({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="t-label flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3 lg:hidden"
+        aria-label={children ? COPY.chrome.menuLabel : undefined}
+        className={className ?? "t-label flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3 lg:hidden"}
       >
-        {COPY.chrome.menu}
+        {children ?? COPY.chrome.menu}
       </button>
 
       {typeof document !== "undefined" &&

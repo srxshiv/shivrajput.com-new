@@ -21,7 +21,7 @@ export const letter = {
   greeting: "Hi there,",
   paragraphs: [
     "I'm Shiv, a software engineer. I don't pick problems by stack: whatever the product needs, I learn it, build it and ship it.",
-    "In January 2026, while still finishing my degree, I joined MedikZo, an early-stage doctor-booking startup, as **one of its founding engineers**. Through launch, the whole engineering team was **two people**. There was no product to maintain. We **built the platform from scratch** and took it all the way to launch. Today it serves **4,000+ users**, and a 10-agent call center spends its working day in the agent console I led.",
+    "In January 2026, while still finishing my degree, I joined MedikZo, an early-stage doctor-booking startup, as **one of its founding engineers**. Through launch, the whole engineering team was **two people**. There was no product to maintain. We **built the platform from scratch** and took it all the way to launch. Today it serves **6,000+ users**, and a 10-agent call center spends its working day in the agent console I led.",
     "I didn't stay in one lane. That console has handled **2,400+ requests**, and agents now place **55% of all bookings** through it. I wrote the analytics layer in plain SQL, the call-recording pipeline on AWS, and the recovery sweeps that re-dispatch stranded bookings within two minutes. When production broke, I traced it from live data and fixed the cause, not the symptom.",
     "Much of that was new to me when the week started: telephony webhooks, CloudFormation and IAM, SQL percentiles, signing iOS builds for the App Store. I **learned each one because the product needed it, then shipped it**. It's what I trust most about myself: put me in front of an unfamiliar stack and I become useful in it fast. I keep the habit on purpose, and my side projects run on Rust and Tauri, Vapi voice agents and GraphQL.",
     "So that's what I bring. I **learn what the job needs**, I **take ownership**, and I **deliver**. If your team has hard problems and cares about solving them well, I'd love to talk.",
@@ -158,7 +158,7 @@ export const experience = {
   /* how the role happened — off-campus, not through placement */
   via: "LinkedIn · off-campus",
   blurb:
-    "One of the founding engineers — a 2-person engineering team through launch. Full-stack across the React frontend, the NestJS / PostgreSQL backend and the AWS Lambda workers of a doctor-booking platform now serving 4,000+ users and a 10-agent call center.",
+    "One of the founding engineers — a 2-person engineering team through launch. Full-stack across the React frontend, the NestJS / PostgreSQL backend and the AWS Lambda workers of a doctor-booking platform now serving 6,000+ users and a 10-agent call center.",
   impact: [
     { value: "2,400+", label: "requests through the agent console I led" },
     { value: "55%", label: "of all bookings placed through my book-on-behalf flow" },
@@ -239,5 +239,5 @@ export const experience = {
     ["Duplicate lines cut", "33K"],
     ["Releases promoted", "13"],
   ],
-  receiptTotal: ["users now served", "4,000+"],
+  receiptTotal: ["users now served", "6,000+"],
 };

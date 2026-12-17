@@ -17,10 +17,12 @@ export const archivo = Archivo({
   variable: "--font-archivo",
 });
 
-/* static 400 in both styles: a fraction of the variable file's size */
+/* variable, with the optical-size axis: at display sizes the browser picks the
+   finer, higher-contrast cut (the hero headline, the About heading); text
+   sizes keep the sturdier one */
 export const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: "400",
+  axes: ["opsz"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-newsreader",
@@ -41,7 +43,7 @@ export const borel = Borel({
   preload: false,
 });
 
-/* a readable everyday hand, for the letter written on ruled lines in About */
+/* a readable everyday hand, for the letter in About */
 export const caveat = Caveat({
   subsets: ["latin"],
   display: "swap",

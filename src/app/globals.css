@@ -159,35 +159,18 @@
   color: var(--foreground);
 }
 
-/* charcoal: where the professional record lives */
-.tone-ink {
-  --background: #1c1b19;
-  --surface: #272522;
-  --surface-2: #34312c;
-  --foreground: #f6f1e7;
-  --muted: #c0b8aa;
-  --faint: #9d9588;
-  --line: #3d3932;
-  --accent: var(--yellow);
-  --pencil: var(--yellow);
-  --focus: var(--yellow);
-}
+/* charcoal (where the professional record lives) and cobalt (the close):
+   palettes for a dark ground, so they apply only there. On the ivory ground
+   their pale words would vanish into the page, so Experience and Contact
+   simply keep the ivory palette. */
 .dark .tone-ink {
   --background: #0c0b0a;
   --surface: #181614;
   --surface-2: #24211e;
-  --line: #2d2a25;
-}
-
-/* cobalt: the close */
-.tone-cobalt {
-  --background: var(--cobalt);
-  --surface: #3654ee;
-  --surface-2: #1c38c9;
   --foreground: #f6f1e7;
-  --muted: #dbe0fb;
-  --faint: #c3cbf8;
-  --line: rgba(246, 241, 231, 0.28);
+  --muted: #c0b8aa;
+  --faint: #9d9588;
+  --line: #2d2a25;
   --accent: var(--yellow);
   --pencil: var(--yellow);
   --focus: var(--yellow);
@@ -196,6 +179,13 @@
   --background: #1d37c2;
   --surface: #2a45d6;
   --surface-2: #162ba0;
+  --foreground: #f6f1e7;
+  --muted: #dbe0fb;
+  --faint: #c3cbf8;
+  --line: rgba(246, 241, 231, 0.28);
+  --accent: var(--yellow);
+  --pencil: var(--yellow);
+  --focus: var(--yellow);
 }
 
 /* peach: the personal pages */
@@ -1165,14 +1155,70 @@ html[data-js] [data-reveal="print"]:not([data-in]) {
 .work-row[data-open]::after {
   opacity: 1;
 }
+/* which projects to show: a frosted switch centred under the title, in the
+   nav capsule's material; the chosen side is a solid pill that slides over */
+.work-switch {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--foreground) 13%, transparent),
+    0 18px 40px -26px rgba(0, 0, 0, 0.55);
+}
+.work-switch-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 3rem;
+  padding-inline: clamp(1.4rem, 2.6vw, 2.25rem);
+  border-radius: 999px;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 300ms var(--ease-ui);
+}
+.work-switch-option:hover {
+  color: var(--foreground);
+}
+.work-switch-option[aria-pressed="true"] {
+  color: var(--background);
+}
+.work-switch-thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--foreground);
+}
+.work-switch-label {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+.work-switch-label sup {
+  top: -0.45em;
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  opacity: 0.65;
+}
 
 /* ── the backdrop: two fixed layers behind the whole page ──────────
    1. .studio-light: the grey, lit like a studio cyclorama: one broad,
       even light from above, spread across the full width, falling off
       softly towards the floor. Static.
-   2. .fluid-layer: the cursor's black liquid (components/site/FluidCursor).
-   Everything on the page paints above both. The body itself is left
-   transparent on the dark ground, so no section can cover the backdrop. */
+   2. .fluid-layer: the cursor's ink or water (components/site/FluidCursor,
+      WaveCursor), on either ground.
+   Everything on the page paints above both, except the ink on the ivory
+   ground (below). The body itself is left transparent on the dark ground,
+   so no section can cover the backdrop. */
 .studio-light {
   position: fixed;
   inset: 0;
@@ -1205,144 +1251,911 @@ html[data-js] [data-reveal="print"]:not([data-in]) {
   opacity: 1;
   transition-duration: 260ms;
 }
+/* On the ivory ground black ink behind the page would swallow the black
+   words, so the ink lies over the page (under the nav and the utilities),
+   drawn as its own negative and differenced with what is under it: on bare
+   ivory it is the same black lacquer, and whatever it covers turns over,
+   dark words coming out light. Nothing may give it a stacking context of its
+   own (a transform, opacity < 1, z-index on an ancestor), or it would be
+   differenced with nothing. */
 html:not(.dark) .fluid-layer {
-  display: none;
+  z-index: 30;
+  mix-blend-mode: difference;
 }
 
-/* ── the hero's skill constellation (sections/hero/Constellation) ── */
-.star-edge {
-  stroke: color-mix(in srgb, var(--foreground) 24%, transparent);
-  stroke-width: 1;
-  fill: none;
-  transition:
-    stroke 450ms var(--ease-reveal),
-    opacity 450ms var(--ease-reveal);
-  /* faded in once on load, after the stars */
-  animation: star-fade 900ms var(--ease-ui) both;
-  animation-delay: calc(700ms + var(--i, 0) * 30ms);
+/* ── the navigation (site/Nav) ──────────────────────────────────────
+   The monogram on the left, the résumé on the right, and a floating
+   capsule in the middle. Once the page scrolls, a blurred band fades in
+   behind the whole bar, its lower edge feathered away, so the monogram and
+   the résumé stay legible over whatever passes underneath. */
+.site-nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
 }
-/* the ring joining the four groups is fainter than the spokes */
-.star-edge[data-group] {
+.site-nav-glass {
+  position: absolute;
+  inset: 0 0 -1.75rem;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--background) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-ui);
+}
+.site-nav[data-scrolled] .site-nav-glass {
+  opacity: 1;
+}
+.nav-mark {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 86;
+  letter-spacing: -0.02em;
+}
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  border-radius: 999px;
+  color: var(--foreground);
+  white-space: nowrap;
+  transition:
+    background-color var(--d-hover) var(--ease-ui),
+    border-color var(--d-hover) var(--ease-ui),
+    color var(--d-hover) var(--ease-ui);
+}
+.nav-resume:hover {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+.nav-resume-short {
+  display: none;
+}
+@media (max-width: 29.99rem) {
+  .nav-resume {
+    padding-inline: 0.85rem;
+  }
+  .nav-resume-full {
+    display: none;
+  }
+  .nav-resume-short {
+    display: inline;
+  }
+}
+
+/* the capsule: frosted glass, edged by its own outline. A second outline,
+   in the accent, is drawn round it as the page is read. */
+.nav-capsule,
+.nav-pocket {
+  position: relative;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.55);
+}
+.nav-capsule {
+  height: 3rem;
+}
+.nav-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.nav-trace rect {
+  fill: none;
+}
+.nav-trace-base {
   stroke: color-mix(in srgb, var(--foreground) 13%, transparent);
+  stroke-width: 1;
+}
+.nav-trace-read {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.nav-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 4px;
+}
+
+/* the ink on the section being read, and the faint wash under a hovered link */
+.nav-ink,
+.nav-wash {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.nav-ink {
+  background: var(--foreground);
+}
+.nav-capsule:not([data-ready]) .nav-ink {
+  opacity: 0;
+}
+.nav-wash {
+  background: color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 1rem;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color var(--d-hover) var(--ease-ui);
+}
+.nav-link[data-hot],
+.nav-link[aria-current] {
+  color: var(--foreground);
+}
+/* the inverted copy: laid exactly over its link, cut to the ink */
+.nav-inverse {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--background);
+  pointer-events: none;
+}
+
+/* a label's letters roll over one after another: each letter carries its
+   own copy beneath it (::after) and the pair slides up through a window */
+.roll {
+  position: relative;
+  display: inline-flex;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.roll-ch {
+  position: relative;
+  display: inline-block;
+  transition: transform 480ms var(--ease-reveal);
+  transition-delay: calc(var(--i, 0) * 14ms);
+}
+.roll-ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.nav-link[data-hot] .roll-ch {
+  transform: translateY(-100%);
+}
+
+/* the hinge: a "+" that opens the fold and turns to "×" */
+.nav-hinge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 100%;
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--d-hover) var(--ease-ui);
+}
+.nav-hinge[data-hot],
+.nav-hinge[data-open] {
+  color: var(--foreground);
+}
+.nav-plus {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 11px;
+  transition: transform 520ms var(--ease-reveal);
+}
+.nav-plus > span {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 0.75px);
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.nav-plus > span + span {
+  transform: rotate(90deg);
+}
+.nav-hinge[data-hot]:not([data-open]) .nav-plus {
+  transform: rotate(90deg);
+}
+.nav-hinge[data-open] .nav-plus {
+  transform: rotate(135deg);
+}
+
+/* the fold: its width is sprung open by script; the letters rise into place */
+.nav-fold {
+  height: 100%;
+  overflow: hidden;
+}
+.nav-fold-row {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+}
+.nav-fold-item {
+  display: flex;
+  height: 100%;
+}
+.nav-fold-row:not([data-open]) .roll-ch {
+  transform: translateY(100%);
+  transition-delay: 0ms;
+}
+.nav-fold-row[data-open] .nav-link:not([data-hot]) .roll-ch {
+  transition-delay: calc(120ms + var(--i, 0) * 22ms + var(--item, 0) * 90ms);
+}
+
+/* phones and tablets: the section being read, and the menu */
+.nav-pocket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding-inline: 1rem 0.9rem;
+  color: var(--foreground);
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--foreground) 13%, transparent),
+    0 18px 40px -26px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 24rem) {
+  .nav-pocket {
+    gap: 0.45rem;
+    padding-inline: 0.8rem 0.7rem;
+  }
+}
+.nav-pocket-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.nav-pocket-label {
+  display: inline-flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nav-pocket-menu {
+  display: grid;
+  gap: 4px;
+  width: 14px;
+  margin-left: 0.2rem;
+}
+.nav-pocket-menu > span {
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.nav-pocket-menu > span + span {
+  width: 60%;
+  justify-self: end;
+}
+/* one or the other: the capsule from 64rem up, the pocket below it */
+.nav-capsule {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .nav-capsule {
+    display: block;
+  }
+  .nav-pocket {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-ch,
+  .nav-plus {
+    transition: none;
+  }
+}
+
+/* the theme menu (components/theme): a card beside the theme button */
+.theme-menu {
+  position: absolute;
+  right: calc(100% + 12px);
+  bottom: 0;
+  width: 14.5rem;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--shadow-lift);
+  transform-origin: right bottom;
+}
+.theme-choice + .theme-choice {
+  margin-top: 14px;
+}
+.theme-choice > p {
+  margin-bottom: 8px;
+}
+.theme-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.theme-seg button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  border-radius: 999px;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--d-hover) var(--ease-ui);
+}
+.theme-seg button:hover {
+  color: var(--foreground);
+}
+.theme-seg button[aria-pressed="true"] {
+  color: var(--background);
+}
+.theme-seg button > span:not(.theme-thumb) {
+  position: relative;
+  display: inline-flex;
+}
+.theme-thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--foreground);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Hero (sections/Hero): a cover composition.
+   --hl is the grotesk line's size: the width of the measure divided by
+   the width of "DEVELOPER." in ems, so the word spans the page, capped by
+   the screen's height.
+   ════════════════════════════════════════════════════════════════ */
+.hero {
+  --hl: calc(100cqi / 4.75);
+}
+@media (min-width: 1024px) {
+  .hero {
+    --hl: min(calc(100cqi / 4.75), 27svh);
+  }
+}
+.hero-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "meta"
+    "title"
+    "lede"
+    "stars";
+  align-content: start;
+}
+.hero-meta {
+  grid-area: meta;
+}
+.hero-title {
+  grid-area: title;
+  margin-top: clamp(3rem, 9vw, 5rem);
+  transform-origin: 0% 100%;
+  isolation: isolate;
+}
+.hero-lede {
+  grid-area: lede;
+  margin-top: var(--sp-7);
+}
+.hero-stars {
+  grid-area: stars;
+  margin-top: var(--sp-8);
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "meta  stars"
+      "lede  stars"
+      "title title";
+    column-gap: clamp(2rem, 5vw, 6rem);
+    align-content: stretch;
+  }
+  .hero-title {
+    margin-top: 0;
+  }
+  .hero-lede {
+    margin-top: clamp(2rem, 6svh, 4rem);
+  }
+  /* the figure fills the space the type leaves, reaching down beside the serif line */
+  .hero-stars {
+    margin-top: 0;
+    margin-bottom: calc(var(--hl) * -0.42);
+  }
+}
+
+/* the short rule between the name and the signature, drawn on arrival */
+.hero-rule {
+  display: inline-block;
+  width: 2.25rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--foreground) 35%, transparent);
+  transform-origin: 0 50%;
+  animation: hero-rule 1100ms var(--ease-reveal) 420ms both;
+}
+@keyframes hero-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* the headline: each line rises out of its own mask */
+.hl-line {
+  display: block;
+}
+.hl-mask {
+  display: block;
+  overflow: clip;
+  /* room for the italic's overhang and descenders at tight leading */
+  padding: 0.06em 0.14em 0.24em 0.04em;
+  margin: -0.06em -0.14em -0.24em -0.04em;
+}
+.hl-in {
+  display: block;
+  transform-origin: 0% 100%;
+}
+.hl-serif {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: calc(var(--hl) * 0.66);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  padding-left: calc(var(--hl) * 0.045);
+}
+/* the serif is printed over the grotesk with a hairline knockout: where the
+   italic's tail crosses a capital, a thin gap of the page colour separates them */
+.hl-serif .hl-in {
+  -webkit-text-stroke: 0.055em var(--background);
+  paint-order: stroke fill;
+}
+.hl-grotesk {
+  margin-top: calc(var(--hl) * -0.34);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--hl);
+  font-weight: 800;
+  font-variation-settings: "wdth" 72;
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hl-dot {
+  color: var(--accent);
+}
+@keyframes hl-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(100% + 0.3em), 0) rotate(3.5deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-enter="rise"] {
+  animation: hl-rise 1500ms cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* ── the constellation (sections/hero/Constellation) ──
+   --z is each star's depth, 0 (far) to 1 (near): size and brightness follow it. */
+html[data-js] .star-web:not([data-ready]) {
+  visibility: hidden;
+}
+/* before JavaScript the figure is drawn in a stretched 0–100 box: keep the lines hairline */
+html:not([data-js]) .star-edge {
+  vector-effect: non-scaling-stroke;
+}
+.star-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 26%, transparent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  transition:
+    stroke 500ms var(--ease-reveal),
+    stroke-width 500ms var(--ease-reveal),
+    opacity 500ms var(--ease-reveal);
+}
+/* the spokes draw out from their group once the figure is measured */
+.star-web[data-ready] .star-edge:not([data-ring]) {
+  stroke-dasharray: 1;
+  animation: star-draw 1300ms var(--ease-draw) both;
+  animation-delay: calc(450ms + var(--i, 0) * 32ms);
+}
+/* the ring joining the groups: a fine dotted orbit, fainter than the spokes */
+.star-edge[data-ring] {
+  stroke: color-mix(in srgb, var(--foreground) 22%, transparent);
+  stroke-dasharray: 1 6;
+}
+.star-web[data-ready] .star-edge[data-ring] {
+  animation: star-fade 1400ms var(--ease-ui) 900ms both;
 }
 .star-edge[data-state="lit"] {
   stroke: var(--accent);
+  stroke-width: 1.4;
 }
 .star-edge[data-state="dim"] {
-  opacity: 0.3;
+  opacity: 0.22;
+}
+@keyframes star-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes star-fade {
   from {
     opacity: 0;
   }
 }
+
+/* each star's place: --x/--y, or --mx/--my on narrow screens, where the figure is taller */
+.star {
+  left: var(--x);
+  top: var(--y);
+}
+@media (max-width: 639px) {
+  .star {
+    left: var(--mx, var(--x));
+    top: var(--my, var(--y));
+  }
+}
+
+/* the label sits on one side of its dot (data-side), or data-mside on narrow screens */
+.star-label {
+  position: absolute;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.star-label[data-side="right"] {
+  left: calc(100% + 0.55rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+.star-label[data-side="left"] {
+  right: calc(100% + 0.55rem);
+  top: 50%;
+  translate: 0 -50%;
+  text-align: right;
+}
+.star-label[data-side="above"] {
+  bottom: calc(100% + 0.7rem);
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+}
+.star-label[data-side="below"] {
+  top: calc(100% + 0.7rem);
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+}
+@media (max-width: 639px) {
+  .star-label[data-mside] {
+    inset: auto;
+    text-align: left;
+  }
+  .star-label[data-mside="right"] {
+    left: calc(100% + 0.5rem);
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .star-label[data-mside="left"] {
+    right: calc(100% + 0.5rem);
+    top: 50%;
+    translate: 0 -50%;
+    text-align: right;
+  }
+  .star-label[data-mside="above"] {
+    bottom: calc(100% + 0.6rem);
+    left: 50%;
+    translate: -50% 0;
+    text-align: center;
+  }
+  .star-label[data-mside="below"] {
+    top: calc(100% + 0.6rem);
+    left: 50%;
+    translate: -50% 0;
+    text-align: center;
+  }
+}
+
+/* each star arrives once, nearest last; its position belongs to the springs (inline transform) */
+.star-body {
+  position: relative;
+  display: block;
+  animation: star-in 1000ms var(--ease-reveal) both;
+  animation-delay: calc(500ms + var(--i, 0) * 38ms);
+}
+@keyframes star-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
 .star-dot {
-  width: 5px;
-  height: 5px;
-  background: color-mix(in srgb, var(--foreground) 70%, transparent);
+  display: block;
+  width: calc(3px + 3px * var(--z, 0.5));
+  height: calc(3px + 3px * var(--z, 0.5));
+  border-radius: 9999px;
+  background: var(--foreground);
+  opacity: calc(0.45 + 0.5 * var(--z, 0.5));
   transition:
-    background-color 450ms var(--ease-reveal),
+    background-color 500ms var(--ease-reveal),
     transform 600ms var(--ease-reveal),
-    box-shadow 450ms var(--ease-reveal),
-    opacity 450ms var(--ease-reveal);
+    opacity 500ms var(--ease-reveal);
 }
 .star[data-primary] .star-dot {
-  width: 11px;
-  height: 11px;
-  background: var(--foreground);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--foreground) 9%, transparent);
+  width: 9px;
+  height: 9px;
+  opacity: 1;
+}
+/* a thin orbit around each group */
+.star-halo {
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+  transition:
+    transform 700ms var(--ease-reveal),
+    border-color 500ms var(--ease-reveal),
+    opacity 500ms var(--ease-reveal);
 }
 .star-label {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.82rem);
+  font-size: calc(clamp(0.7rem, 0.66rem + 0.14vw, 0.8rem) * (0.92 + 0.12 * var(--z, 0.5)));
+  letter-spacing: 0.005em;
   color: var(--muted);
+  opacity: calc(0.55 + 0.45 * var(--z, 0.5));
   transition:
-    color 450ms var(--ease-reveal),
-    opacity 450ms var(--ease-reveal);
+    color 500ms var(--ease-reveal),
+    opacity 500ms var(--ease-reveal);
 }
 .star[data-primary] .star-label {
-  font-size: clamp(0.66rem, 0.63rem + 0.1vw, 0.72rem);
+  font-size: clamp(0.64rem, 0.61rem + 0.1vw, 0.7rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--foreground);
+  opacity: 1;
 }
-/* stars fade in once; their position belongs to the physics (inline transform) */
-.star {
-  animation: star-fade 700ms var(--ease-ui) both;
-  animation-delay: calc(450ms + var(--i, 0) * 40ms);
+.star[data-state="active"] .star-dot {
+  background: var(--accent);
+  opacity: 1;
+  transform: scale(1.7);
+}
+.star[data-state="active"] .star-halo {
+  transform: scale(1.5);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .star[data-state="lit"] .star-dot {
   background: var(--accent);
-  transform: scale(1.6);
+  opacity: 1;
+  transform: scale(1.25);
 }
+.star[data-state="active"] .star-label,
 .star[data-state="lit"] .star-label {
   color: var(--foreground);
+  opacity: 1;
 }
 .star[data-state="dim"] .star-dot,
+.star[data-state="dim"] .star-halo,
 .star[data-state="dim"] .star-label {
-  opacity: 0.32;
+  opacity: 0.2;
 }
 .star:focus-visible .star-dot {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
+
+/* the panel that opens for a star */
+.star-panel {
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid transparent;
+  transition:
+    background-color 450ms var(--ease-reveal),
+    border-color 450ms var(--ease-reveal);
+}
+.star-panel[data-open] {
+  background: color-mix(in srgb, var(--background) 72%, transparent);
+  border-color: color-mix(in srgb, var(--foreground) 11%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.star-panel-title {
+  margin-top: 0.4rem;
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.star-panel-note {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .star,
-  .star-edge {
+  .star-body,
+  .star-edge,
+  .hero-rule,
+  [data-enter="rise"] {
     animation: none !important;
   }
 }
 
-/* ── the letter in About: handwriting on ruled notebook lines ──
-   One rhythm (--rule) sets the line height, the ruled lines and the gap
-   between paragraphs, so every line of text sits on a rule. */
-.letter-sheet {
-  --rule: clamp(2.6rem, 2rem + 2.3vw, 4.1rem);
-  /* where the rule falls inside each line: just under the handwriting's baseline */
-  --rule-at: 0.8;
-  position: relative;
+/* ════════════════════════════════════════════════════════════════
+   About (sections/About): an editorial letter.
+   ════════════════════════════════════════════════════════════════ */
+.about-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.about-slash {
+  opacity: 0.55;
+}
+.about-title {
+  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: clamp(3.4rem, 1.6rem + 5.4vw, 8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.about-title em {
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+/* a slower, more deliberate rise than other display lines, with a slight turn */
+.about-title [data-reveal="line"] > .line-in {
+  transform-origin: 0% 100%;
+  transition-duration: 1300ms;
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: calc(120ms + var(--i, 0) * 120ms);
+}
+html[data-js] .about-title [data-reveal="line"]:not([data-in]) > .line-in {
+  transform: translateY(112%) rotate(3deg);
+}
+
+/* the letter itself is in Shiv's hand (Caveat): casual, but sized and spaced to read easily */
+.about-letter {
+  max-width: 46rem;
   font-family: var(--font-caveat), cursive;
-  font-size: calc(var(--rule) * 0.6);
-  line-height: var(--rule);
-  font-weight: 450;
+  font-size: clamp(1.45rem, 1.12rem + 0.95vw, 2rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: 0.004em;
+  color: color-mix(in srgb, var(--foreground) 92%, transparent);
+}
+@media (min-width: 1024px) {
+  /* the letter starts level with the heading, below the marker */
+  .about-letter {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+.about-letter > * + * {
+  margin-top: 0.8em;
+}
+.about-opening,
+.about-closing {
   color: var(--foreground);
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(var(--rule) * var(--rule-at) - 1px),
-    color-mix(in srgb, var(--foreground) 16%, transparent) calc(var(--rule) * var(--rule-at) - 1px),
-    color-mix(in srgb, var(--foreground) 16%, transparent) calc(var(--rule) * var(--rule-at)),
-    transparent calc(var(--rule) * var(--rule-at))
-  );
-  background-size: 100% var(--rule);
-  background-repeat: repeat-y;
+  font-weight: 600;
 }
-/* a paragraph ends, one empty ruled line, the next begins */
-.letter-sheet > * + * {
-  margin-top: var(--rule);
+.about-opening {
+  font-size: 1.55em;
+  line-height: 1.1;
+  rotate: -1.5deg;
+  transform-origin: 0 100%;
 }
-.letter-sheet .letter-greeting {
+.about-letter > .about-opening + * {
+  margin-top: 0.6em;
+}
+.about-signoff {
+  margin-top: 1.6em !important;
+}
+.about-closing {
+  font-size: 1.12em;
+  line-height: 1.25;
+}
+.about-sign {
+  display: inline-block;
+  margin-top: 0.15em;
+  margin-left: 0.6em;
+  font-family: var(--font-caveat), cursive;
+  font-size: 2.2em;
   font-weight: 700;
+  line-height: 1;
+  color: var(--foreground);
+  rotate: -6deg;
+  transform-origin: 0 50%;
 }
-/* the signature takes two ruled lines, in the decorative hand */
-.letter-sheet .letter-sign {
-  font-family: var(--font-borel), cursive;
-  font-size: calc(var(--rule) * 0.62);
-  line-height: var(--rule);
-  /* Borel sits high in its line box; lower it onto the rule */
-  transform: translateY(calc(var(--rule) * 0.2));
+/* the signature is written in, a beat after the closing line */
+.about-sign[data-reveal="pencil"] {
+  transition-duration: 1100ms;
+  transition-delay: 450ms;
 }
-/* fades only, so the writing never leaves its lines */
-[data-reveal="fade"] {
-  transition: opacity 900ms var(--ease-ui);
-  transition-delay: calc(var(--i, 0) * var(--step, 80ms));
+
+/* lines: running text rising line by line (motion/LineReveal) */
+.lr-w {
+  display: inline-block;
+  /* clip only vertically: a handwritten word's loops may reach past its box sideways */
+  overflow: visible clip;
+  vertical-align: top;
 }
-html[data-js] [data-reveal="fade"]:not([data-in]) {
+.lr-in {
+  display: inline-block;
+}
+[data-reveal="lines"] .lr-in {
+  transition:
+    transform 950ms var(--ease-reveal),
+    opacity 700ms var(--ease-ui);
+  transition-delay: calc(var(--delay, 0ms) + var(--line, 0) * 80ms);
+}
+html[data-js] [data-reveal="lines"]:not([data-in]) .lr-in {
   opacity: 0;
+  transform: translateY(105%);
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-js] [data-reveal="fade"]:not([data-in]) {
+  html[data-js] [data-reveal="lines"]:not([data-in]) .lr-in {
     opacity: 1;
+    transform: none;
   }
 }
 

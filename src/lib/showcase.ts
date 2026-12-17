@@ -1,15 +1,15 @@
 /**
  * The Projects section's data, split into its two registers.
  *
- *   advanced  production-level work, shown in the sticky spotlight
- *   hobby     small personal builds, shown as a compact list
+ *   advanced  professional work: MedikZo alone
+ *   hobby     every personal project from the database
  *
- * A project from the database is "hobby" when its level in /admin is
- * "beginner"; everything else is "advanced". MedikZo is not a database
- * project (it lives in data.ts, audited), so it is added here as the first
- * advanced entry, with its figures standing in for the screenshot it cannot
- * have. Nothing in this file is new content: every string comes from the
- * database or from data.ts.
+ * MedikZo is not a database project (it lives in data.ts, audited), so it is
+ * built here, with its figures standing in for the screenshot it cannot have.
+ * Every project from the database is a hobby project, whatever its tier in
+ * /admin (featured ones first, in their order, then the rest). Nothing in
+ * this file is new content: every string comes from the database or from
+ * data.ts.
  */
 import { experience, letter } from "./data";
 import { pad2 } from "./format";
@@ -89,11 +89,11 @@ function fromProject(project: Project): Omit<ShowcaseItem, "number"> {
 }
 
 export function buildShowcase(projects: Project[], options: { hasExperience: boolean }): Showcase {
-  const advanced = [
-    medikzo(options.hasExperience),
-    ...projects.filter((project) => project.tier === "featured").map(fromProject),
-  ];
-  const hobby = projects.filter((project) => project.tier === "experiment").map(fromProject);
+  const advanced = [medikzo(options.hasExperience)];
+  const hobby = [
+    ...projects.filter((project) => project.tier === "featured"),
+    ...projects.filter((project) => project.tier !== "featured"),
+  ].map(fromProject);
   return {
     advanced: advanced.map((item, i) => ({ ...item, number: pad2(i + 1) })),
     hobby: hobby.map((item, i) => ({ ...item, number: pad2(advanced.length + i + 1) })),

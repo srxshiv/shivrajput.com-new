@@ -5,7 +5,7 @@ import { SkipLink } from "@/components/site/SkipLink";
 import { Nav } from "@/components/site/Nav";
 import { Utilities } from "@/components/site/Utilities";
 import { Dobby } from "@/components/site/Dobby";
-import { FluidCursor } from "@/components/site/FluidCursor";
+import { CursorLayer } from "@/components/site/CursorLayer";
 import { CommandPalette } from "@/components/site/CommandPalette";
 import { OverlayHost } from "@/components/overlays/OverlayHost";
 import { Hero } from "@/components/sections/Hero";
@@ -34,8 +34,8 @@ export function Home({ data }: { data: HomeData }) {
 
   return (
     <>
-      {/* the global background's one moving thing: fixed behind every section */}
-      <FluidCursor />
+      {/* the global background's one moving thing (ink or water): fixed behind every section (the ink lies over them, in negative, on the light ground) */}
+      <CursorLayer />
       {/* everything outside the overlays; made inert while one is open */}
       <div id="site">
         <SkipLink />

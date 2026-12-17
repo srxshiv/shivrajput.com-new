@@ -46,7 +46,8 @@ export function WorkShowcase({
 }) {
   const fine = useFinePointer();
   const reduced = useReducedMotion() ?? false;
-  const [tab, setTab] = useState<Tab>("advanced");
+  /* the personal projects are shown first; MedikZo is one switch away */
+  const [tab, setTab] = useState<Tab>(hobby.length ? "hobby" : "advanced");
   const items = tab === "advanced" || hobby.length === 0 ? advanced : hobby;
   const [open, setOpen] = useState<string | null>(null);
 
@@ -71,48 +72,52 @@ export function WorkShowcase({
     setTab(next);
   };
 
+  /* Hobby first, since it is what shows first */
   const tabs: { id: Tab; label: string; count: number }[] = [
-    { id: "advanced", label: COPY.work.tabs.advanced, count: advanced.length },
     ...(hobby.length ? [{ id: "hobby" as Tab, label: COPY.work.tabs.hobby, count: hobby.length }] : []),
+    { id: "advanced", label: COPY.work.tabs.advanced, count: advanced.length },
   ];
 
   return (
     <div className="relative">
       <div className="wrap relative pb-(--gap-l) pt-(--gap-s)">
-        <div className="flex flex-wrap items-end justify-between gap-x-(--sp-8) gap-y-(--sp-6)">
-          <h2 id={titleId} className="flex items-baseline gap-(--sp-4)">
-            <span className="t-mono text-faint" aria-hidden="true">
-              {number}
-            </span>
-            <span className="text-[clamp(2.75rem,7.2vw,7.75rem)] font-[720] uppercase leading-[0.88] tracking-[-0.035em] [font-variation-settings:'wdth'_82]">
-              {label}
-            </span>
-          </h2>
+        <h2 id={titleId} className="flex items-baseline gap-(--sp-4)">
+          <span className="t-mono text-faint" aria-hidden="true">
+            {number}
+          </span>
+          <span className="text-[clamp(2.75rem,7.2vw,7.75rem)] font-[720] uppercase leading-[0.88] tracking-[-0.035em] [font-variation-settings:'wdth'_82]">
+            {label}
+          </span>
+        </h2>
 
-          <div role="group" aria-label={COPY.work.tabsLabel} className="flex items-baseline gap-(--sp-6) pb-[0.6em]">
+        {/* which projects: a switch centred under the title, where the eye lands */}
+        <div className="mt-(--sp-8) flex justify-center">
+          <div role="group" aria-label={COPY.work.tabsLabel} className="work-switch">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 aria-pressed={tab === t.id}
                 onClick={() => switchTo(t.id)}
-                className={`t-label relative cursor-pointer pb-2 transition-colors duration-(--d-state) ${tab === t.id ? "text-foreground" : "text-faint hover:text-muted"}`}
+                className="work-switch-option"
               >
-                {t.label}
-                <sup className="t-mono ml-1 text-[0.7rem] opacity-70">{pad2(t.count)}</sup>
                 {tab === t.id && (
                   <motion.span
                     layoutId="work-tab"
-                    className="absolute inset-x-0 bottom-0 h-px bg-foreground"
-                    transition={{ duration: 0.45, ease: EASE }}
+                    className="work-switch-thumb"
+                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
+                <span className="work-switch-label">
+                  {t.label}
+                  <sup className="t-mono">{pad2(t.count)}</sup>
+                </span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="mt-(--gap-s)" onPointerLeave={onLeaveList}>
+        <div className="mt-(--sp-8)" onPointerLeave={onLeaveList}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.ol
               key={tab}
@@ -177,6 +182,8 @@ function Row({
       id={`work-${item.key}`}
       className="work-row relative"
       data-open={open ? "" : undefined}
+      /* the ink cursor unrolls into a band across the page over a row */
+      data-cursor-band=""
       onPointerMove={(e) => fine && e.pointerType === "mouse" && !open && onEnter()}
       onPointerLeave={(e) => fine && e.pointerType === "mouse" && onLeave()}
       onFocus={(e) => {
@@ -191,14 +198,14 @@ function Row({
 
       {/* collapsed: name · line · stack, and nothing else */}
       <div
-        className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-(--sp-5) gap-y-(--sp-3) py-[clamp(1.9rem,3.4vw,3.25rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,0.95fr)] lg:gap-x-[clamp(2rem,4vw,4.5rem)]"
+        className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-(--sp-5) gap-y-(--sp-3) py-[clamp(0.85rem,1.35vw,1.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,0.95fr)] lg:gap-x-[clamp(2rem,4vw,4.5rem)]"
         onClick={(e) => {
           if (fine) return;
           if ((e.target as HTMLElement).closest("a, button")) return;
           onToggle();
         }}
       >
-        <h3 className="work-title font-serif text-[clamp(2.4rem,4.8vw,5.25rem)] font-normal leading-[1] tracking-[-0.025em]">
+        <h3 className="work-title font-serif text-[clamp(2.1rem,4vw,4.4rem)] font-normal leading-[1] tracking-[-0.025em]">
           <TitleLink item={item}>{item.title}</TitleLink>
         </h3>
         {/* touch screens: a tap on the row, or on this, opens it */}
@@ -242,7 +249,7 @@ function Row({
         aria-hidden={!open}
       >
         <motion.div
-          className="flex items-start gap-(--sp-6) pb-(--sp-8) pt-(--sp-2) lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,0.95fr)] lg:gap-x-[clamp(2rem,4vw,4.5rem)]"
+          className="flex items-start gap-(--sp-6) pb-(--sp-6) pt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,0.95fr)] lg:gap-x-[clamp(2rem,4vw,4.5rem)]"
           initial={false}
           animate={{ y: open ? 0 : 8 }}
           transition={{ duration: 0.3 * d, ease: SNAP }}

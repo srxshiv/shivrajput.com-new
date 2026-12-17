@@ -4,9 +4,13 @@
  * (Redis and Nginx were asked for but appear nowhere in it, so they are not).
  *
  * Positions are percentages of the constellation's box, placed by hand so
- * the shape is organic rather than a grid. The line shown when a node is
- * pointed at comes from capabilities.ts (the evidence for that skill), so
- * nothing here is new copy.
+ * the shape is organic rather than a grid; the top-left corner is left open
+ * for the information panel. Narrow screens get a taller box and their own
+ * places and label sides (`m`), so labels never collide. `z` is depth, 0 (far) to 1 (near): it sets each
+ * node's size and brightness and how far it moves with the pointer.
+ *
+ * The line shown when a node is pointed at comes from capabilities.ts (the
+ * evidence for that skill), so nothing here is new copy.
  */
 import { capabilities } from "./capabilities";
 
@@ -15,8 +19,11 @@ export type StarNode = {
   label: string;
   x: number;
   y: number;
+  z: number;
   /** which side of the dot the label sits on */
   side: "left" | "right" | "above" | "below";
+  /** on narrow screens (under 640px) the figure is taller and narrower: its own place and label side */
+  m: { x: number; y: number; side: StarNode["side"] };
   /** shown when the node is pointed at */
   note: string;
 };
@@ -34,49 +41,49 @@ function evidence(name: string): string {
 function summary(area: string): string {
   return capabilities.find((a) => a.area === area)?.summary ?? "";
 }
-const tech = (id: string, label: string, x: number, y: number, side: StarNode["side"], note: string): StarNode => ({
-  id,
-  label,
-  x,
-  y,
-  side,
-  note,
-});
+const node = (
+  id: string,
+  label: string,
+  [x, y, side]: [number, number, StarNode["side"]],
+  z: number,
+  note: string,
+  [mx, my, mside]: [number, number, StarNode["side"]]
+): StarNode => ({ id, label, x, y, z, side, note, m: { x: mx, y: my, side: mside } });
 
 export const constellation: StarGroup[] = [
   {
-    ...tech("frontend", "Frontend", 22, 26, "above", summary("Frontend engineering")),
+    ...node("frontend", "Frontend", [21, 57, "above"], 0.85, summary("Frontend engineering"), [22, 48, "above"]),
     techs: [
-      tech("react", "React", 6, 9, "right", evidence("React")),
-      tech("nextjs", "Next.js", 37, 7, "right", evidence("Next.js")),
-      tech("typescript", "TypeScript", 3, 38, "right", evidence("TypeScript")),
-      tech("javascript", "JavaScript", 33, 41, "right", evidence("JavaScript")),
-      tech("tailwind", "Tailwind CSS", 13, 52, "right", evidence("Tailwind CSS")),
+      node("react", "React", [5, 37, "right"], 0.7, evidence("React"), [8, 30, "right"]),
+      node("nextjs", "Next.js", [36, 41, "right"], 1, evidence("Next.js"), [38, 34, "right"]),
+      node("typescript", "TypeScript", [6, 76, "below"], 0.5, evidence("TypeScript"), [6, 64, "right"]),
+      node("javascript", "JavaScript", [29, 77, "right"], 0.6, evidence("JavaScript"), [32, 60, "right"]),
+      node("tailwind", "Tailwind CSS", [12, 94, "right"], 0.35, evidence("Tailwind CSS"), [16, 80, "right"]),
     ],
   },
   {
-    ...tech("backend", "Backend", 72, 22, "above", summary("Backend engineering")),
+    ...node("backend", "Backend", [60, 24, "above"], 0.9, summary("Backend engineering"), [64, 20, "above"]),
     techs: [
-      tech("nodejs", "Node.js", 53, 5, "right", evidence("Node.js")),
-      tech("nestjs", "NestJS", 93, 9, "left", evidence("NestJS")),
-      tech("express", "Express.js", 95, 37, "left", evidence("Express")),
-      tech("rest", "REST APIs", 63, 42, "right", summary("Backend engineering")),
+      node("nodejs", "Node.js", [48, 9, "above"], 0.5, evidence("Node.js"), [44, 8, "above"]),
+      node("nestjs", "NestJS", [78, 6, "right"], 0.7, evidence("NestJS"), [86, 8, "above"]),
+      node("express", "Express.js", [85, 31, "right"], 0.55, evidence("Express"), [90, 30, "below"]),
+      node("rest", "REST APIs", [71, 42, "right"], 0.8, summary("Backend engineering"), [62, 41, "right"]),
     ],
   },
   {
-    ...tech("databases", "Databases", 30, 76, "below", summary("Databases & data modeling")),
+    ...node("databases", "Databases", [53, 72, "below"], 0.7, summary("Databases & data modeling"), [56, 70, "below"]),
     techs: [
-      tech("postgresql", "PostgreSQL", 8, 67, "right", evidence("PostgreSQL")),
-      tech("mongodb", "MongoDB", 39, 93, "right", evidence("MongoDB")),
+      node("postgresql", "PostgreSQL", [42, 93, "left"], 0.45, evidence("PostgreSQL"), [38, 92, "right"]),
+      node("mongodb", "MongoDB", [62, 90, "right"], 0.55, evidence("MongoDB"), [64, 87, "right"]),
     ],
   },
   {
-    ...tech("cloud", "Cloud & DevOps", 75, 72, "below", summary("Infrastructure & deployment")),
+    ...node("cloud", "Cloud & DevOps", [85, 63, "below"], 0.85, summary("Infrastructure & deployment"), [84, 58, "below"]),
     techs: [
-      tech("aws", "AWS", 59, 60, "right", "Lambda, SQS + EventBridge, S3 + CloudFront, IAM, ECS Fargate"),
-      tech("docker", "Docker", 94, 61, "left", ""),
-      tech("git", "Git", 92, 91, "left", evidence("Git")),
-      tech("vercel", "Vercel", 66, 95, "right", evidence("Vercel")),
+      node("aws", "AWS", [72, 56, "left"], 0.65, "Lambda, SQS + EventBridge, S3 + CloudFront, IAM, ECS Fargate", [70, 50, "left"]),
+      node("docker", "Docker", [97, 46, "left"], 0.45, "", [95, 48, "left"]),
+      node("git", "Git", [96, 88, "left"], 0.6, evidence("Git"), [94, 80, "left"]),
+      node("vercel", "Vercel", [81, 95, "left"], 0.4, evidence("Vercel"), [88, 96, "left"]),
     ],
   },
 ];

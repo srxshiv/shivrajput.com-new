@@ -1,51 +1,56 @@
-import type { CSSProperties } from "react";
 import type { SectionEntry } from "@/lib/sections";
 import { COPY } from "@/lib/copy";
-
-const step = (i: number) => ({ "--i": i, "--step": "110ms" }) as CSSProperties;
+import { Lines } from "@/components/motion/Lines";
+import { LineReveal } from "@/components/motion/LineReveal";
 
 /**
- * About: a letter from Shiv, written by hand across the full width of a
- * ruled notebook page. The heading is set like SELECTED WORK; the letter is
- * in a casual, readable hand, every line sitting on a rule (globals.css,
- * .letter-sheet). The paragraphs fade in one after another. Nothing moves.
+ * About: a short letter, set like an editorial page. The marker and the
+ * display-serif heading hold the left column (sticky on large screens, so
+ * they stay beside the letter as it is read); the letter runs in a narrow
+ * column on the right, written by hand (Caveat), and signed.
+ *
+ * The heading rises out of its masks; each paragraph rises line by line as it
+ * scrolls in; the signature is written in from the left. Text is never held
+ * back for long, and without JavaScript or motion it is simply there.
  */
 export function About({ entry }: { entry: SectionEntry }) {
   const T = COPY.about;
   const titleId = `${entry.id}-title`;
-  let i = 0;
+  const [first, ...rest] = T.title.split(" about ");
 
   return (
-    <section id={entry.id} aria-labelledby={titleId} className="relative py-(--gap-l)">
-      <div className="wrap">
-        <p className="t-label tracking-[0.22em] text-faint" data-reveal="up">
-          {T.label}
-        </p>
-        <h2 id={titleId} className="mt-(--sp-4) flex items-baseline gap-(--sp-4)" data-reveal="up">
-          <span className="t-mono text-faint" aria-hidden="true">
-            {entry.number}
-          </span>
-          <span className="text-[clamp(2.75rem,7.2vw,7.75rem)] font-[720] uppercase leading-[0.88] tracking-[-0.035em] [font-variation-settings:'wdth'_82]">
-            {T.title}
-          </span>
-        </h2>
+    <section id={entry.id} aria-labelledby={titleId} className="relative pb-[clamp(4rem,7vw,6.5rem)] pt-[clamp(4.5rem,9vw,8rem)]">
+      <div className="wrap grid gap-y-[clamp(3rem,7vw,5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-[clamp(3rem,6vw,8rem)]">
+        <header className="self-start lg:sticky lg:top-[clamp(6.5rem,16svh,9.5rem)]">
+          <p className="about-marker" data-reveal="up">
+            <span>{entry.number}</span>
+            <span className="about-slash" aria-hidden="true">
+              /
+            </span>
+            <span>{T.marker}</span>
+          </p>
+          <Lines
+            as="h2"
+            id={titleId}
+            className="about-title"
+            lines={[
+              { key: "a", content: `${first} ` },
+              { key: "b", content: <em>about {rest.join(" about ")}</em> },
+            ]}
+          />
+        </header>
 
-        {/* the letter, on its ruled page */}
-        <article className="letter-sheet mt-(--gap-s)">
-          <p className="letter-greeting" data-reveal="fade" style={step(i++)}>
-            {T.greeting}
-          </p>
+        <article className="about-letter">
+          <LineReveal className="about-opening" text={T.opening} />
           {T.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} data-reveal="fade" style={step(i++)}>
-              {paragraph}
-            </p>
+            <LineReveal key={paragraph.slice(0, 24)} text={paragraph} />
           ))}
-          <p data-reveal="fade" style={step(i++)}>
-            {T.closing}
-          </p>
-          <p className="letter-sign" data-reveal="fade" style={step(i++)}>
-            {T.signature}
-          </p>
+          <footer className="about-signoff">
+            <LineReveal className="about-closing" text={T.closing} />
+            <p className="about-sign" data-reveal="pencil">
+              {T.signature}
+            </p>
+          </footer>
         </article>
       </div>
     </section>
