@@ -136,7 +136,7 @@ export function Contact({ entry, sections }: { entry: SectionEntry; sections: Se
             © {new Date().getFullYear()} {site.name} · {site.location} · <LocalClock />
           </p>
           <LiveCount />
-          {/* on desktop the theme and palette buttons float in the corner; here they are for phones */}
+          {/* on desktop the theme menu is in the navigation; here it is for phones */}
           <div className="tone-paper ml-auto flex items-center gap-(--sp-3) bg-transparent! lg:hidden">
             <ThemeToggle />
           </div>

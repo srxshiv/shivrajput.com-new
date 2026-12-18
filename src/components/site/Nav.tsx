@@ -17,6 +17,7 @@ import { site } from "@/lib/data";
 import { COPY } from "@/lib/copy";
 import { track } from "@/lib/track";
 import { ResumeLink } from "@/components/ui/ResumeLink";
+import { ThemeMenu } from "@/components/theme";
 import { MobileMenu } from "./MobileMenu";
 
 /** Which section is being read: the last one whose top has crossed 40% of the viewport. */
@@ -73,7 +74,8 @@ function useScrolled(threshold = 24) {
 }
 
 /**
- * The navigation: the monogram on the left, the résumé on the right, and in
+ * The navigation: the monogram on the left, the theme menu and the résumé on
+ * the right (the theme menu on desktop only; phones find it in the menu), and in
  * the middle a floating capsule with the five places that matter (Home,
  * About, Projects, Experience, Contact). A "+" hinge at its end folds out the
  * rest (Skills, Sticky notes) and folds them away again.
@@ -140,11 +142,14 @@ export function Nav({ sections }: { sections: SectionEntry[] }) {
           </MobileMenu>
         </div>
 
-        <ResumeLink download from="nav" aria-label={COPY.chrome.resume} className="nav-resume t-label justify-self-end">
-          <span className="nav-resume-full">{COPY.chrome.resume}</span>
-          <span className="nav-resume-short">{COPY.chrome.resumeShort}</span>
-          <ArrowDown className="u-nudge h-3.5 w-3.5" strokeWidth={2} data-dir="down" aria-hidden="true" />
-        </ResumeLink>
+        <div className="flex items-center gap-(--sp-2) justify-self-end">
+          <ThemeMenu className="hidden lg:block" />
+          <ResumeLink download from="nav" aria-label={COPY.chrome.resume} className="nav-resume t-label">
+            <span className="nav-resume-full">{COPY.chrome.resume}</span>
+            <span className="nav-resume-short">{COPY.chrome.resumeShort}</span>
+            <ArrowDown className="u-nudge h-3.5 w-3.5" strokeWidth={2} data-dir="down" aria-hidden="true" />
+          </ResumeLink>
+        </div>
       </div>
     </nav>
   );

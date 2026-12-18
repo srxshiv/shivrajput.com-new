@@ -61,12 +61,13 @@ function HalfDisc() {
 }
 
 /**
- * The same half-disc button, opening a small card beside it with two
- * choices: the theme (dark or light) and what the cursor leaves on the
+ * A pill in the navigation, beside the résumé: the half-disc and the mark the
+ * cursor leaves (a drop of ink, or waves). It opens a small card below it with
+ * two choices: the theme (dark or light) and what the cursor leaves on the
  * background (ink or colourless water). Closes on Esc or a click outside.
  * Desktop only: the cursor effects need a mouse.
  */
-export function ThemeMenu() {
+export function ThemeMenu({ className = "" }: { className?: string }) {
   const T = COPY.chrome.theme;
   const [open, setOpen] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
@@ -95,7 +96,7 @@ export function ThemeMenu() {
   }, [open]);
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} className={`relative ${className}`}>
       <button
         ref={button}
         type="button"
@@ -104,9 +105,15 @@ export function ThemeMenu() {
         aria-controls={id}
         aria-label={T.menu}
         title={T.menu}
-        className="icon-button"
+        className="nav-theme"
       >
         <HalfDisc />
+        <span className="nav-theme-rule" aria-hidden="true" />
+        {fx === "waves" ? (
+          <Waves className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        ) : (
+          <Droplet className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        )}
       </button>
       <AnimatePresence>
         {open && (
@@ -115,9 +122,9 @@ export function ThemeMenu() {
             role="group"
             aria-label={T.menu}
             className="theme-menu"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, x: 10, scale: 0.94 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, x: 6, scale: 0.97, transition: { duration: 0.14 } }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.97, transition: { duration: 0.14 } }}
             transition={{ type: "spring", stiffness: 460, damping: 32 }}
           >
             <Choice

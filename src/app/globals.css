@@ -1300,7 +1300,8 @@ html:not(.dark) .fluid-layer {
   font-variation-settings: "wdth" 86;
   letter-spacing: -0.02em;
 }
-.nav-resume {
+.nav-resume,
+.nav-theme {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1315,10 +1316,24 @@ html:not(.dark) .fluid-layer {
     border-color var(--d-hover) var(--ease-ui),
     color var(--d-hover) var(--ease-ui);
 }
-.nav-resume:hover {
+.nav-resume:hover,
+.nav-theme:hover,
+.nav-theme[aria-expanded="true"] {
   border-color: var(--foreground);
   background: var(--foreground);
   color: var(--background);
+}
+/* the theme menu's pill (components/theme): the half-disc and the cursor's mark */
+.nav-theme {
+  gap: 0.6rem;
+  padding-inline: 0.95rem;
+  cursor: pointer;
+}
+.nav-theme-rule {
+  width: 1px;
+  height: 0.95rem;
+  background: currentColor;
+  opacity: 0.3;
 }
 .nav-resume-short {
   display: none;
@@ -1557,6 +1572,27 @@ html:not(.dark) .fluid-layer {
   width: 60%;
   justify-self: end;
 }
+/* a narrower desktop: the capsule's links sit closer and the résumé reads
+   "CV", so the capsule with its fold open, the theme pill and the résumé
+   still fit on one line */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .nav-link {
+    padding-inline: 0.75rem;
+  }
+  .nav-resume {
+    padding-inline: 0.85rem;
+  }
+  .nav-theme {
+    gap: 0.5rem;
+    padding-inline: 0.7rem;
+  }
+  .nav-resume-full {
+    display: none;
+  }
+  .nav-resume-short {
+    display: inline;
+  }
+}
 /* one or the other: the capsule from 64rem up, the pocket below it */
 .nav-capsule {
   display: none;
@@ -1577,18 +1613,18 @@ html:not(.dark) .fluid-layer {
   }
 }
 
-/* the theme menu (components/theme): a card beside the theme button */
+/* the theme menu (components/theme): a card dropping from its pill in the navigation */
 .theme-menu {
   position: absolute;
-  right: calc(100% + 12px);
-  bottom: 0;
+  top: calc(100% + 10px);
+  right: 0;
   width: 14.5rem;
   padding: 14px;
   border-radius: 20px;
   background: var(--surface);
   color: var(--foreground);
   box-shadow: var(--shadow-lift);
-  transform-origin: right bottom;
+  transform-origin: right top;
 }
 .theme-choice + .theme-choice {
   margin-top: 14px;
